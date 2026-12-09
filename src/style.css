@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #0f172a !important;
+    print-color-adjust: exact;
+  }
+
+  nav,
+  button {
+    display: none !important;
+  }
+
+  header {
+    padding-top: 0 !important;
+  }
+
+  main {
+    display: block !important;
+    max-width: none !important;
+    padding: 1.5rem 0 !important;
+  }
+
+  main > section {
+    margin-top: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+    break-inside: avoid;
+  }
+
+  article,
+  ul {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  #contact,
+  #contact * {
+    border-color: #cbd5e1 !important;
+    background: #fff !important;
+    color: #0f172a !important;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+  }
+
+  footer {
+    border-top: 1px solid #cbd5e1;
+    background: #fff !important;
+  }
+}
