@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8fafc" />
+    <title>Mentions légales</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #f8fafc;
+        color: #1e293b;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.7;
+      }
+      main { width: min(850px, 100%); margin: 0 auto; padding: 3rem 1.25rem; }
+      .eyebrow { color: #0f766e; font-size: .8rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+      h1, h2 { color: #0f172a; line-height: 1.25; }
+      h1 { margin: .5rem 0 1rem; font-size: clamp(2rem, 6vw, 3.2rem); }
+      h2 { margin: 2rem 0 .4rem; font-size: 1.25rem; }
+      p { margin: .5rem 0; }
+      .card { margin-top: 1.5rem; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; box-shadow: 0 8px 24px #0f172a0a; }
+      .field { color: #475569; }
+      .placeholder { color: #0f172a; font-weight: 650; }
+      .back {
+        display: inline-flex; min-height: 2.8rem; align-items: center; justify-content: center;
+        margin-top: 1.5rem; padding: .65rem 1rem; border-radius: .65rem;
+        background: #115e59; color: #fff; font-weight: 700; text-decoration: none;
+      }
+      .back:hover { background: #134e4a; }
+      a:focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Informations du site</p>
+      <h1>Mentions légales</h1>
+      <p>Les informations ci-dessous sont à compléter par l’éditeur avant la mise en ligne du site.</p>
+
+      <section class="card" aria-labelledby="publisher">
+        <h2 id="publisher">Éditeur du site</h2>
+        <p class="field">Nom ou raison sociale : <span class="placeholder">[À COMPLÉTER — nom de l’éditeur]</span></p>
+        <p class="field">Adresse : <span class="placeholder">[À COMPLÉTER — adresse complète]</span></p>
+        <p class="field">E-mail : <span class="placeholder">[À COMPLÉTER — adresse de contact]</span></p>
+        <p class="field">Directeur ou directrice de la publication : <span class="placeholder">[À COMPLÉTER — nom]</span></p>
+        <p class="field">Identifiant d’entreprise, le cas échéant : <span class="placeholder">[À COMPLÉTER — numéro applicable]</span></p>
+      </section>
+
+      <section class="card" aria-labelledby="hosting">
+        <h2 id="hosting">Hébergeur</h2>
+        <p class="field">Nom ou raison sociale : <span class="placeholder">[À COMPLÉTER — nom de l’hébergeur]</span></p>
+        <p class="field">Adresse : <span class="placeholder">[À COMPLÉTER — adresse de l’hébergeur]</span></p>
+        <p class="field">Téléphone ou contact : <span class="placeholder">[À COMPLÉTER — coordonnées de l’hébergeur]</span></p>
+      </section>
+
+      <section class="card" aria-labelledby="privacy">
+        <h2 id="privacy">Données personnelles et cookies</h2>
+        <p>À compléter selon les outils réellement utilisés par le site : données collectées, finalités, durée de conservation, destinataires, droits des personnes concernées et moyen de les exercer.</p>
+        <p>Préciser également si des cookies ou outils de mesure d’audience sont utilisés et les modalités de gestion du consentement.</p>
+      </section>
+
+      <section class="card" aria-labelledby="copyright">
+        <h2 id="copyright">Propriété intellectuelle</h2>
+        <p>À compléter par l’éditeur avec les informations relatives aux textes, images et autres contenus publiés sur le site, ainsi qu’aux autorisations ou crédits nécessaires.</p>
+      </section>
+
+      <a class="back" href="../index.html">Retour au CV</a>
+    </main>
+  </body>
+</html>

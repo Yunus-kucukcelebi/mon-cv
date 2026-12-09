@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8fafc" />
+    <title>Administration du CV</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #1e293b;
+        background: #f8fafc;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      button, input, textarea { font: inherit; }
+      button, input[type="file"] { cursor: pointer; }
+      a { color: #115e59; }
+      button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+        outline: 3px solid #0f766e;
+        outline-offset: 2px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .85rem clamp(1rem, 3vw, 2rem);
+        border-bottom: 1px solid #e2e8f0;
+        background: rgba(255,255,255,.96);
+        box-shadow: 0 1px 5px #0f172a0b;
+      }
+      .brand { margin: 0; color: #0f172a; font-size: 1rem; }
+      .toolbar, .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        width: min(1500px, 100%);
+        margin: 0 auto;
+        padding: 1.25rem clamp(1rem, 3vw, 2rem) 3rem;
+      }
+      .panel {
+        min-width: 0;
+        padding: clamp(1rem, 2.5vw, 1.5rem);
+        border: 1px solid #e2e8f0;
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 4px 18px #0f172a08;
+      }
+      h1 { margin: 0; color: #0f172a; font-size: clamp(1.5rem, 3vw, 2rem); }
+      h2 { margin: 0 0 1rem; color: #0f172a; font-size: 1.25rem; }
+      h3 { margin: 0; color: #0f172a; font-size: 1rem; }
+      p { line-height: 1.6; }
+      .intro { margin: .4rem 0 1.25rem; color: #475569; }
+      .status { min-height: 1.5rem; margin: .7rem 0 0; color: #475569; font-size: .9rem; }
+      .status[data-kind="error"] { color: #b91c1c; }
+      .status[data-kind="success"] { color: #166534; }
+      .button {
+        min-height: 2.65rem;
+        padding: .55rem .85rem;
+        border: 1px solid #cbd5e1;
+        border-radius: .65rem;
+        background: #fff;
+        color: #1e293b;
+        font-weight: 650;
+      }
+      .button:hover { background: #f1f5f9; }
+      .button.primary { border-color: #115e59; background: #115e59; color: #fff; }
+      .button.primary:hover { background: #134e4a; }
+      .button.danger { color: #991b1b; }
+      .button.small { min-height: 2.25rem; padding: .35rem .65rem; font-size: .875rem; }
+      .hidden-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+      .group, .array-block, .item-card {
+        min-width: 0;
+        margin: 0 0 1rem;
+        padding: 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: .8rem;
+      }
+      .group { background: #fbfdff; }
+      .group > legend, .item-card > legend {
+        padding: 0 .35rem;
+        color: #0f172a;
+        font-weight: 750;
+      }
+      .array-block { background: #fff; }
+      .array-heading, .item-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        margin-bottom: .85rem;
+      }
+      .item-card { margin-bottom: .75rem; background: #f8fafc; }
+      .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+      .field { display: grid; gap: .35rem; min-width: 0; }
+      .field > span { color: #334155; font-size: .9rem; font-weight: 650; }
+      .field input, .field textarea {
+        width: 100%;
+        min-width: 0;
+        padding: .65rem .75rem;
+        border: 1px solid #cbd5e1;
+        border-radius: .55rem;
+        background: #fff;
+        color: #0f172a;
+      }
+      .field textarea { min-height: 6rem; resize: vertical; }
+      .photo-preview { display: block; width: 8rem; height: 8rem; margin: .5rem 0; border: 1px solid #cbd5e1; border-radius: 1rem; object-fit: cover; }
+      .photo-help, .muted { color: #64748b; font-size: .875rem; }
+      .preview { overflow-wrap: anywhere; }
+      .preview-header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
+      .preview-header h1 { font-size: 1.65rem; }
+      .preview-header h3 { margin: .35rem 0; color: #334155; font-weight: 650; }
+      .preview-photo { width: 6rem; height: 6rem; border-radius: .85rem; object-fit: cover; }
+      .preview-section { padding: 1rem 0; border-bottom: 1px solid #e2e8f0; }
+      .preview-section h2 { margin-bottom: .4rem; font-size: 1.05rem; }
+      .preview-item { margin: .85rem 0; }
+      .preview-item h3 { margin-bottom: .2rem; }
+      .preview-item p, .preview-section p { margin: .25rem 0; color: #475569; font-size: .92rem; }
+      .preview-list { margin: .35rem 0; padding-left: 1.2rem; }
+      .preview-list li { margin: .4rem 0; }
+      .preview-contact { display: flex; flex-wrap: wrap; gap: .75rem; }
+      .callout { padding: .8rem 1rem; border-left: 3px solid #0f766e; background: #f0fdfa; color: #334155; }
+      @media (min-width: 760px) {
+        .layout { grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: start; }
+        .preview-panel { position: sticky; top: 5.3rem; max-height: calc(100vh - 6.3rem); overflow: auto; }
+        .fields.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 600px) {
+        .topbar { align-items: flex-start; flex-direction: column; }
+        .toolbar { width: 100%; }
+        .toolbar .button { flex: 1; }
+        .layout { padding-top: .8rem; }
+        .group, .array-block, .item-card { padding: .8rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <p class="brand"><strong>Administration du CV</strong></p>
+      <div class="toolbar" aria-label="Actions du CV">
+        <button id="load-index-button" class="button" type="button">Charger index.html</button>
+        <input id="load-index-file" class="hidden-input" type="file" accept=".html,text/html" />
+        <button id="import-button" class="button" type="button">Importer JSON</button>
+        <input id="import-file" class="hidden-input" type="file" accept=".json,application/json" />
+        <button id="export-button" class="button" type="button">Exporter JSON</button>
+        <button id="reset-button" class="button danger" type="button">Réinitialiser</button>
+        <button id="publish-button" class="button primary" type="button" disabled>Publier</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="editor-title">
+        <h1 id="editor-title">Modifier le CV</h1>
+        <p class="intro">Les modifications sont enregistrées automatiquement dans ce navigateur. « Télécharger index.html » prépare un nouveau fichier à remplacer manuellement à la racine du site.</p>
+        <p class="callout">Cette page fonctionne sans base de données. Pour la première ouverture hors ligne, chargez le fichier <strong>index.html</strong> du CV. Le navigateur ne peut pas lire un autre fichier local sans votre sélection explicite.</p>
+        <p id="status" class="status" role="status" aria-live="polite">Chargement des données du CV…</p>
+        <form id="cv-form" aria-label="Formulaire de modification du CV"></form>
+      </section>
+
+      <aside class="panel preview-panel" aria-labelledby="preview-title">
+        <h2 id="preview-title">Aperçu en direct</h2>
+        <div id="preview" class="preview" aria-live="polite"></div>
+      </aside>
+    </main>
+
+    <script>
+      (() => {
+        'use strict'
+
+        const DRAFT_KEY = 'mon-cv-admin-draft-v1'
+        const MAX_ITEMS = 200
+        const labels = {
+          documentTitle: 'Titre du document',
+          accessibility: 'Libellés d’accessibilité',
+          navigation: 'Navigation',
+          header: 'En-tête',
+          sections: 'Sections du CV',
+          profile: 'Profil',
+          experience: 'Expériences',
+          education: 'Formation',
+          skills: 'Compétences',
+          languages: 'Langues',
+          projects: 'Projets',
+          contact: 'Contact',
+          footer: 'Pied de page',
+          id: 'Identifiant de section',
+          label: 'Libellé',
+          name: 'Nom',
+          title: 'Titre',
+          intro: 'Phrase d’accroche',
+          availability: 'Disponibilité',
+          location: 'Localisation',
+          email: 'E-mail',
+          linkedin: 'Lien LinkedIn',
+          linkedinLabel: 'Libellé LinkedIn',
+          photo: 'Photo de profil',
+          eyebrow: 'Sur-titre',
+          text: 'Texte',
+          items: 'Éléments',
+          role: 'Rôle',
+          organization: 'Organisation',
+          period: 'Période',
+          description: 'Description',
+          degree: 'Diplôme',
+          institution: 'Établissement',
+          level: 'Niveau',
+          value: 'Valeur',
+          openNavigation: 'Libellé du bouton pour ouvrir le menu',
+          closeNavigation: 'Libellé du bouton pour fermer le menu',
+          skipToContent: 'Lien d’accès direct au contenu',
+          print: 'Bouton d’impression',
+        }
+        const form = document.getElementById('cv-form')
+        const preview = document.getElementById('preview')
+        const status = document.getElementById('status')
+        const publishButton = document.getElementById('publish-button')
+        let defaults = null
+        let data = null
+        let originalHtml = ''
+
+        function setStatus(message, kind) {
+          status.textContent = message
+          status.dataset.kind = kind || ''
+        }
+
+        function clone(value) {
+          return JSON.parse(JSON.stringify(value))
+        }
+
+        function isPlainObject(value) {
+          return value !== null && typeof value === 'object' && !Array.isArray(value)
+        }
+
+        function safePhoto(value) {
+          return typeof value === 'string'
+            && value.length <= 1000000
+            && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
+            ? value
+            : ''
+        }
+
+        function normalize(source, template, key) {
+          if (key === 'photo') return safePhoto(source)
+          if (typeof template === 'string') return typeof source === 'string' ? source : template
+          if (typeof template === 'number') return Number.isFinite(source) ? source : template
+          if (typeof template === 'boolean') return typeof source === 'boolean' ? source : template
+          if (Array.isArray(template)) {
+            if (!Array.isArray(source)) return clone(template)
+            const itemTemplate = template[0]
+            if (itemTemplate === undefined) return []
+            return source.slice(0, MAX_ITEMS).map((item) => normalize(item, itemTemplate))
+          }
+          if (isPlainObject(template)) {
+            if (!isPlainObject(source)) return clone(template)
+            const normalized = {}
+            for (const [field, fieldTemplate] of Object.entries(template)) {
+              normalized[field] = Object.hasOwn(source, field)
+                ? normalize(source[field], fieldTemplate, field)
+                : clone(fieldTemplate)
+            }
+            return normalized
+          }
+          return clone(template)
+        }
+
+        function create(tag, className, text) {
+          const element = document.createElement(tag)
+          if (className) element.className = className
+          if (text !== undefined) element.textContent = String(text)
+          return element
+        }
+
+        function humanize(key) {
+          return labels[key] || key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^\w/, (letter) => letter.toUpperCase())
+        }
+
+        function pathInput(path) {
+          return JSON.stringify(path)
+        }
+
+        function fieldControl(value, path, key) {
+          const wrapper = create(key === 'photo' ? 'div' : 'label', 'field')
+          wrapper.append(create('span', '', humanize(key)))
+
+          if (key === 'photo') {
+            const input = create('input')
+            input.type = 'file'
+            input.accept = 'image/jpeg,image/png,image/webp'
+            input.dataset.photoInput = 'true'
+            input.setAttribute('aria-label', 'Choisir une photo JPEG, PNG ou WebP')
+            wrapper.append(input)
+            wrapper.append(create('span', 'photo-help', 'Image redimensionnée à 400 × 400 px maximum et compressée en JPEG.'))
+            if (value) {
+              const image = create('img', 'photo-preview')
+              image.src = safePhoto(value)
+              image.alt = 'Aperçu de la photo de profil'
+              wrapper.append(image)
+              const remove = create('button', 'button small danger', 'Supprimer la photo')
+              remove.type = 'button'
+              remove.dataset.removePhoto = 'true'
+              wrapper.append(remove)
+            }
+            return wrapper
+          }
+
+          const multiline = ['text', 'description', 'intro', 'title', 'availability'].includes(key)
+          const control = create(multiline ? 'textarea' : 'input')
+          if (!multiline) control.type = 'text'
+          control.value = typeof value === 'string' || typeof value === 'number' ? String(value) : ''
+          control.dataset.path = pathInput(path)
+          control.autocomplete = 'off'
+          wrapper.append(control)
+          return wrapper
+        }
+
+        function renderObjectFields(object, path) {
+          const fields = create('div', 'fields')
+          for (const [key, value] of Object.entries(object)) {
+            const childPath = [...path, key]
+            if (Array.isArray(value)) {
+              fields.append(renderArray(value, childPath, key))
+            } else if (isPlainObject(value)) {
+              fields.append(renderGroup(value, childPath, key))
+            } else {
+              fields.append(fieldControl(value, childPath, key))
+            }
+          }
+          return fields
+        }
+
+        function renderGroup(object, path, key) {
+          const group = create('fieldset', 'group')
+          group.append(create('legend', '', humanize(key)))
+          group.append(renderObjectFields(object, path))
+          return group
+        }
+
+        function blankFrom(template) {
+          if (typeof template === 'string') return ''
+          if (typeof template === 'number') return 0
+          if (typeof template === 'boolean') return false
+          if (Array.isArray(template)) return []
+          if (isPlainObject(template)) {
+            return Object.fromEntries(Object.entries(template).map(([key, value]) => [key, blankFrom(value)]))
+          }
+          return ''
+        }
+
+        function getAtPath(root, path) {
+          return path.reduce((value, part) => value == null ? undefined : value[part], root)
+        }
+
+        function renderArray(items, path, key) {
+          const block = create('section', 'array-block')
+          const heading = create('div', 'array-heading')
+          heading.append(create('h3', '', humanize(key)))
+          const add = create('button', 'button small', 'Ajouter')
+          add.type = 'button'
+          add.dataset.addPath = pathInput(path)
+          heading.append(add)
+          block.append(heading)
+
+          items.forEach((item, index) => {
+            const card = create('fieldset', 'item-card')
+            const legend = create('legend', '', `${humanize(key)} ${index + 1}`)
+            card.append(legend)
+            const itemPath = [...path, index]
+            if (isPlainObject(item)) {
+              card.append(renderObjectFields(item, itemPath))
+            } else {
+              card.append(fieldControl(item, itemPath, 'value'))
+            }
+
+            const actions = create('div', 'button-row')
+            actions.style.marginTop = '.75rem'
+            const up = create('button', 'button small', 'Monter')
+            up.type = 'button'
+            up.disabled = index === 0
+            up.dataset.movePath = pathInput(path)
+            up.dataset.moveIndex = String(index)
+            up.dataset.moveDelta = '-1'
+            const down = create('button', 'button small', 'Descendre')
+            down.type = 'button'
+            down.disabled = index === items.length - 1
+            down.dataset.movePath = pathInput(path)
+            down.dataset.moveIndex = String(index)
+            down.dataset.moveDelta = '1'
+            const remove = create('button', 'button small danger', 'Supprimer')
+            remove.type = 'button'
+            remove.dataset.removePath = pathInput(path)
+            remove.dataset.removeIndex = String(index)
+            actions.append(up, down, remove)
+            card.append(actions)
+            block.append(card)
+          })
+          return block
+        }
+
+        function setAtPath(root, path, value) {
+          const parent = getAtPath(root, path.slice(0, -1))
+          if (parent) parent[path[path.length - 1]] = value
+        }
+
+        function saveDraft() {
+          try {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(data))
+            setStatus('Brouillon enregistré automatiquement dans ce navigateur.', 'success')
+          } catch (error) {
+            setStatus(`Brouillon non enregistré : ${error.message}`, 'error')
+          }
+        }
+
+        function renderEditor() {
+          form.replaceChildren()
+          form.append(renderObjectFields(data, []))
+          publishButton.disabled = !originalHtml
+        }
+
+        function element(tag, text, className) {
+          return create(tag, className || '', text == null ? '' : text)
+        }
+
+        function appendText(parent, tag, value, className) {
+          if (typeof value !== 'string' || !value) return
+          parent.append(element(tag, value, className))
+        }
+
+        function renderPreview() {
+          preview.replaceChildren()
+          const header = data.header || {}
+          const hero = create('header', 'preview-header')
+          const photo = safePhoto(header.photo)
+          if (photo) {
+            const image = create('img', 'preview-photo')
+            image.src = photo
+            image.alt = typeof header.name === 'string' ? header.name : 'Photo de profil'
+            hero.append(image)
+          }
+          const identity = create('div')
+          appendText(identity, 'h1', header.name)
+          appendText(identity, 'h3', header.title)
+          appendText(identity, 'p', header.intro)
+          appendText(identity, 'p', header.availability)
+          appendText(identity, 'p', header.location)
+          const contact = create('div', 'preview-contact')
+          if (typeof header.email === 'string' && header.email) {
+            const email = create('a', '', header.email)
+            email.href = `mailto:${header.email}`
+            contact.append(email)
+          }
+          if (typeof header.linkedin === 'string') {
+            try {
+              const url = new URL(header.linkedin)
+              if (url.protocol === 'https:' || url.protocol === 'http:') {
+                const linkedin = create('a', '', header.linkedinLabel || 'LinkedIn')
+                linkedin.href = url.href
+                linkedin.rel = 'noopener noreferrer'
+                linkedin.target = '_blank'
+                contact.append(linkedin)
+              }
+            } catch {
+              appendText(contact, 'span', header.linkedinLabel)
+            }
+          }
+          identity.append(contact)
+          hero.append(identity)
+          preview.append(hero)
+
+          const sections = data.sections || {}
+          const profile = sections.profile || {}
+          const profileNode = create('section', 'preview-section')
+          appendText(profileNode, 'p', profile.eyebrow, 'muted')
+          appendText(profileNode, 'h2', profile.title)
+          appendText(profileNode, 'p', profile.text)
+          preview.append(profileNode)
+
+          const experience = sections.experience || {}
+          appendPreviewItems(preview, experience, (item) => [
+            item.role,
+            item.organization,
+            item.period,
+            item.description,
+          ])
+          const education = sections.education || {}
+          appendPreviewItems(preview, education, (item) => [
+            item.degree,
+            item.institution,
+            item.period,
+            item.description,
+          ])
+          const skills = sections.skills || {}
+          appendPreviewItems(preview, skills, (item) => [item.name, item.level])
+          const languages = sections.languages || {}
+          appendPreviewItems(preview, languages, (item) => [item.name, item.level])
+          const projects = sections.projects || {}
+          appendPreviewItems(preview, projects, (item) => [
+            item.name,
+            item.role,
+            item.period,
+            item.description,
+          ])
+          const details = sections.contact || {}
+          const contactSection = create('section', 'preview-section')
+          appendText(contactSection, 'p', details.eyebrow, 'muted')
+          appendText(contactSection, 'h2', details.title)
+          appendText(contactSection, 'p', details.text)
+          preview.append(contactSection)
+          appendText(preview, 'p', data.footer, 'muted')
+        }
+
+        function appendPreviewItems(parent, section, getValues) {
+          const node = create('section', 'preview-section')
+          appendText(node, 'p', section.eyebrow, 'muted')
+          appendText(node, 'h2', section.title)
+          const list = create('div')
+          for (const item of Array.isArray(section.items) ? section.items : []) {
+            const card = create('article', 'preview-item')
+            for (const [index, value] of getValues(item).entries()) {
+              appendText(card, index === 0 ? 'h3' : 'p', value)
+            }
+            list.append(card)
+          }
+          node.append(list)
+          parent.append(node)
+        }
+
+        function refresh() {
+          renderPreview()
+          saveDraft()
+        }
+
+        function parseIndex(html) {
+          const parsed = new DOMParser().parseFromString(html, 'text/html')
+          const block = parsed.getElementById('cv-data')
+          if (!block || block.type !== 'application/json') {
+            throw new Error('Le bloc application/json #cv-data est absent du fichier.')
+          }
+          const parsedData = JSON.parse(block.textContent)
+          if (!isPlainObject(parsedData) || !isPlainObject(parsedData.sections)) {
+            throw new Error('La structure du bloc cv-data est invalide.')
+          }
+          return parsedData
+        }
+
+        function mount(sourceData, html, useDraft) {
+          defaults = clone(sourceData)
+          originalHtml = html
+          let chosen = sourceData
+          let restoredDraft = false
+          let storageIssue = ''
+          if (useDraft) {
+            try {
+              const saved = localStorage.getItem(DRAFT_KEY)
+              if (saved) {
+                chosen = normalize(JSON.parse(saved), defaults)
+                restoredDraft = true
+                setStatus('Brouillon local restauré.', 'success')
+              }
+            } catch (error) {
+              storageIssue = error.message
+              setStatus(`Brouillon ignoré : ${error.message}`, 'error')
+            }
+          }
+          data = normalize(chosen, defaults)
+          renderEditor()
+          renderPreview()
+          publishButton.disabled = false
+          return { restoredDraft, storageIssue }
+        }
+
+        async function loadDefaultIndex() {
+          try {
+            const response = await fetch(new URL('index.html', window.location.href), { cache: 'no-store' })
+            if (!response.ok) throw new Error(`Lecture impossible (${response.status}).`)
+            const html = await response.text()
+            const result = mount(parseIndex(html), html, true)
+            if (!result.restoredDraft && !result.storageIssue) {
+              setStatus('CV chargé. Les modifications seront enregistrées automatiquement.', 'success')
+            }
+          } catch (error) {
+            setStatus(`Chargement automatique impossible : ${error.message} Choisissez index.html pour continuer.`, 'error')
+          }
+        }
+
+        function download(filename, content, type) {
+          const blob = new Blob([content], { type })
+          const url = URL.createObjectURL(blob)
+          const link = create('a')
+          link.href = url
+          link.download = filename
+          document.body.append(link)
+          link.click()
+          link.remove()
+          URL.revokeObjectURL(url)
+        }
+
+        function compressPhoto(file) {
+          return new Promise((resolve, reject) => {
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+              reject(new Error('Choisissez une image JPEG, PNG ou WebP.'))
+              return
+            }
+            if (file.size > 20 * 1024 * 1024) {
+              reject(new Error('Le fichier image dépasse la limite de 20 Mo.'))
+              return
+            }
+            const objectUrl = URL.createObjectURL(file)
+            const image = new Image()
+            image.onload = () => {
+              try {
+                if (!image.naturalWidth || !image.naturalHeight) {
+                  throw new Error('Les dimensions de cette image sont invalides.')
+                }
+                const scale = Math.min(1, 400 / image.naturalWidth, 400 / image.naturalHeight)
+                const canvas = document.createElement('canvas')
+                canvas.width = Math.max(1, Math.round(image.naturalWidth * scale))
+                canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
+                const context = canvas.getContext('2d')
+                if (!context) throw new Error('Le navigateur ne permet pas de traiter cette image.')
+                context.fillStyle = '#ffffff'
+                context.fillRect(0, 0, canvas.width, canvas.height)
+                context.drawImage(image, 0, 0, canvas.width, canvas.height)
+                resolve(canvas.toDataURL('image/jpeg', 0.82))
+              } catch (error) {
+                reject(error)
+              } finally {
+                URL.revokeObjectURL(objectUrl)
+              }
+            }
+            image.onerror = () => {
+              URL.revokeObjectURL(objectUrl)
+              reject(new Error('Cette image ne peut pas être ouverte.'))
+            }
+            image.src = objectUrl
+          })
+        }
+
+        form.addEventListener('input', (event) => {
+          const control = event.target
+          if (!control.dataset.path) return
+          const path = JSON.parse(control.dataset.path)
+          setAtPath(data, path, control.value)
+          refresh()
+        })
+
+        form.addEventListener('change', async (event) => {
+          const control = event.target
+          if (!control.matches('[data-photo-input]') || !control.files || !control.files[0]) return
+          try {
+            data.header.photo = await compressPhoto(control.files[0])
+            renderEditor()
+            refresh()
+            setStatus('Photo ajoutée et compressée.', 'success')
+          } catch (error) {
+            setStatus(`Photo non modifiée : ${error.message}`, 'error')
+          }
+        })
+
+        form.addEventListener('click', (event) => {
+          const button = event.target.closest('button')
+          if (!button) return
+          if (button.dataset.addPath) {
+            const path = JSON.parse(button.dataset.addPath)
+            const array = getAtPath(data, path)
+            const template = array[0] ?? getAtPath(defaults, path)?.[0] ?? ''
+            if (array.length >= MAX_ITEMS) {
+              setStatus(`Limite atteinte : ${MAX_ITEMS} éléments par liste.`, 'error')
+              return
+            }
+            array.push(blankFrom(template))
+          } else if (button.dataset.removePath) {
+            const array = getAtPath(data, JSON.parse(button.dataset.removePath))
+            array.splice(Number(button.dataset.removeIndex), 1)
+          } else if (button.dataset.movePath) {
+            const array = getAtPath(data, JSON.parse(button.dataset.movePath))
+            const index = Number(button.dataset.moveIndex)
+            const nextIndex = index + Number(button.dataset.moveDelta)
+            if (nextIndex < 0 || nextIndex >= array.length) return
+            ;[array[index], array[nextIndex]] = [array[nextIndex], array[index]]
+          } else if (button.dataset.removePhoto) {
+            data.header.photo = ''
+          } else {
+            return
+          }
+          renderEditor()
+          refresh()
+        })
+
+        document.getElementById('load-index-button').addEventListener('click', () => {
+          document.getElementById('load-index-file').click()
+        })
+        document.getElementById('load-index-file').addEventListener('change', async (event) => {
+          const file = event.target.files && event.target.files[0]
+          if (!file) return
+          try {
+            const html = await file.text()
+              const result = mount(parseIndex(html), html, true)
+              if (!result.storageIssue) {
+                setStatus(result.restoredDraft ? 'Brouillon local restauré avec le fichier chargé.' : 'Fichier index.html chargé.', 'success')
+              }
+          } catch (error) {
+            setStatus(`Fichier non chargé : ${error.message}`, 'error')
+          }
+          event.target.value = ''
+        })
+
+        document.getElementById('import-button').addEventListener('click', () => {
+          document.getElementById('import-file').click()
+        })
+        document.getElementById('import-file').addEventListener('change', async (event) => {
+          const file = event.target.files && event.target.files[0]
+          if (!file) return
+          try {
+            if (!defaults) throw new Error('Chargez d’abord le fichier index.html.')
+            const imported = JSON.parse(await file.text())
+            data = normalize(imported, defaults)
+            renderEditor()
+            refresh()
+            setStatus('Données JSON importées.', 'success')
+          } catch (error) {
+            setStatus(`Import impossible : ${error.message}`, 'error')
+          }
+          event.target.value = ''
+        })
+
+        document.getElementById('export-button').addEventListener('click', () => {
+          if (!data) return setStatus('Aucune donnée à exporter.', 'error')
+          download('cv-data.json', JSON.stringify(data, null, 2), 'application/json;charset=utf-8')
+          setStatus('Fichier JSON exporté.', 'success')
+        })
+
+        document.getElementById('reset-button').addEventListener('click', () => {
+          if (!defaults) return setStatus('Chargez d’abord le fichier index.html.', 'error')
+          if (!window.confirm('Réinitialiser le brouillon avec les données de index.html ?')) return
+          data = clone(defaults)
+          let storageIssue = ''
+          try {
+            localStorage.removeItem(DRAFT_KEY)
+          } catch (error) {
+            storageIssue = error.message
+          }
+          renderEditor()
+          renderPreview()
+          setStatus(
+            storageIssue
+              ? `CV réinitialisé à l’écran, mais le brouillon du navigateur n’a pas pu être effacé : ${storageIssue}`
+              : 'Brouillon réinitialisé avec les données du CV chargé.',
+            storageIssue ? 'error' : 'success',
+          )
+        })
+
+        publishButton.addEventListener('click', () => {
+          try {
+            if (!originalHtml || !data) throw new Error('Chargez d’abord le fichier index.html.')
+            const parsed = new DOMParser().parseFromString(originalHtml, 'text/html')
+            const block = parsed.getElementById('cv-data')
+            if (!block || block.type !== 'application/json') throw new Error('Bloc cv-data introuvable dans le fichier source.')
+            block.textContent = JSON.stringify(data, null, 2).replace(/</g, '\\u003c')
+            for (const script of parsed.querySelectorAll('script[type="module"][src]')) {
+              const src = script.getAttribute('src')
+              if (src === '/@vite/client') {
+                script.remove()
+              } else if (src.startsWith('/src/main.js?')) {
+                script.setAttribute('src', '/src/main.js')
+              }
+            }
+            const output = `<!doctype html>\n${parsed.documentElement.outerHTML}\n`
+            download('index.html', output, 'text/html;charset=utf-8')
+            setStatus('index.html prêt à télécharger et à remplacer à la racine du projet.', 'success')
+          } catch (error) {
+            setStatus(`Publication impossible : ${error.message}`, 'error')
+          }
+        })
+
+        loadDefaultIndex()
+      })()
+    </script>
+  </body>
+</html>
