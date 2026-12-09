@@ -111,9 +111,20 @@ const linkedin = linkedinUrl
   ? `<a class="inline-flex min-h-11 items-center justify-center rounded-lg border border-accent px-4 py-2 text-sm font-semibold text-primary transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="${escapeHTML(linkedinUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(accessibility.linkedin)}">${escapeHTML(header.linkedinLabel)}</a>`
   : ''
 const photo = safePhotoData(header.photo)
-const photoMarkup = photo
-  ? `<img class="mx-auto size-32 shrink-0 rounded-2xl border border-slate-200 object-cover shadow-sm sm:mx-0" src="${photo}" alt="${escapeHTML(header.name)}" width="128" height="128" />`
-  : ''
+const initials = String(header.name ?? '')
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => [...part][0])
+  .join('')
+  .toLocaleUpperCase('fr-FR')
+const avatarMarkup = photo
+  ? `<img class="size-28 shrink-0 rounded-2xl border-4 border-white object-cover shadow-lg ring-1 ring-primary/10 sm:size-36" src="${photo}" alt="${escapeHTML(header.name)}" width="144" height="144" />`
+  : `<div class="flex size-28 shrink-0 items-center justify-center rounded-2xl border-4 border-white bg-gradient-to-br from-sky-50 to-white text-3xl font-bold tracking-wider text-primary shadow-lg ring-1 ring-primary/10 sm:size-36 sm:text-4xl" role="img" aria-label="${escapeHTML(header.name)}"><span aria-hidden="true">${escapeHTML(initials)}</span></div>`
+const badgesMarkup = (Array.isArray(header.badges) ? header.badges : [])
+  .map((badge) => `<li class="rounded-full border border-accent/30 bg-white/80 px-3 py-1.5 text-sm font-medium text-primary shadow-sm">${escapeHTML(badge)}</li>`)
+  .join('')
 
 app.innerHTML = `
   <a class="sr-only z-50 rounded-md bg-white px-4 py-3 text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="#contenu">${escapeHTML(accessibility.skipToContent)}</a>
@@ -130,26 +141,21 @@ app.innerHTML = `
     </div>
   </nav>
 
-  <header id="top" class="scroll-mt-24 border-b border-slate-200 bg-white pt-24 sm:pt-28">
+  <header id="top" class="scroll-mt-24 border-b border-slate-200 bg-gradient-to-br from-surface via-white to-sky-50 pt-24 sm:pt-28">
     <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
-      <div class="flex min-w-0 flex-col gap-7 sm:flex-row sm:items-start" data-aos="fade-up">
-        ${photoMarkup}
-        <div class="min-w-0 max-w-4xl">
-        <p class="mb-4 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-sm font-semibold text-primary">
-          <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
-          <span class="min-w-0 break-words">${escapeHTML(header.availability)}</span>
-        </p>
-        <h1 class="break-words text-3xl font-bold tracking-tight text-slate-950 [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">${escapeHTML(header.name)}</h1>
-        <p class="mt-5 max-w-3xl break-words text-xl font-semibold leading-8 text-slate-700 [overflow-wrap:anywhere] sm:text-2xl">${escapeHTML(header.title)}</p>
-        <p class="mt-4 max-w-2xl break-words text-lg leading-8 text-slate-600 [overflow-wrap:anywhere]">${escapeHTML(header.intro)}</p>
-        <div class="mt-7 flex flex-wrap items-center gap-3 text-sm font-medium text-slate-600">
-          <span class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-100 px-4 py-2">
-            <svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            ${escapeHTML(header.location)}
-          </span>
-          <a class="inline-flex min-h-11 min-w-0 max-w-full items-center justify-center break-all rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="mailto:${escapeHTML(header.email)}" aria-label="${escapeHTML(accessibility.email)}">${escapeHTML(header.email)}</a>
-          ${linkedin}
-        </div>
+      <div class="flex min-w-0 flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8" data-aos="fade-up">
+        ${avatarMarkup}
+        <div class="min-w-0 max-w-4xl flex-1">
+          <h1 class="break-words text-3xl font-bold tracking-tight text-slate-950 [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">${escapeHTML(header.name)}</h1>
+          <p class="mt-4 max-w-3xl break-words text-xl font-semibold leading-8 text-slate-700 [overflow-wrap:anywhere] sm:text-2xl">${escapeHTML(header.title)}</p>
+          <p class="mt-3 max-w-2xl break-words text-lg leading-8 text-slate-600 [overflow-wrap:anywhere]">${escapeHTML(header.intro)}</p>
+          <ul class="mt-5 flex flex-wrap gap-2" aria-label="${escapeHTML(accessibility.headerBadges)}">
+            ${badgesMarkup}
+          </ul>
+          <div class="mt-5 flex flex-wrap items-center gap-3 text-sm font-medium text-slate-600">
+            <a class="inline-flex min-h-11 min-w-0 max-w-full items-center justify-center break-all rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="mailto:${escapeHTML(header.email)}" aria-label="${escapeHTML(accessibility.email)}">${escapeHTML(header.email)}</a>
+            ${linkedin}
+          </div>
         </div>
       </div>
     </div>

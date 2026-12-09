@@ -1,169 +1,222 @@
 <!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8fafc" />
+<html lang="fr"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8fafc">
     <title></title>
   </head>
   <body class="bg-surface font-sans text-primary antialiased">
     <div id="app"></div>
-    <script type="application/json" id="cv-data">
-      {
-        "documentTitle": "Yunus Küçükçelebi — CV",
-        "accessibility": {
-          "skipToContent": "Aller au contenu",
-          "navigation": "Navigation principale",
-          "print": "Imprimer / PDF",
-          "email": "Envoyer un e-mail à Yunus Küçükçelebi",
-          "linkedin": "Voir le profil LinkedIn de Yunus Küçükçelebi",
-          "openNavigation": "Ouvrir le menu de navigation",
-          "closeNavigation": "Fermer le menu de navigation"
+    <script type="application/json" id="cv-data">{
+  "documentTitle": "Yunus Küçükçelebi — CV",
+  "accessibility": {
+    "skipToContent": "Aller au contenu",
+    "navigation": "Navigation principale",
+    "print": "Imprimer / PDF",
+    "email": "Envoyer un e-mail à Yunus Küçükçelebi",
+    "linkedin": "Voir le profil LinkedIn de Yunus Küçükçelebi",
+    "openNavigation": "Ouvrir le menu de navigation",
+    "closeNavigation": "Fermer le menu de navigation",
+    "headerBadges": "Informations clés"
+  },
+  "navigation": [
+    {
+      "id": "profil",
+      "label": "Profil"
+    },
+    {
+      "id": "experiences",
+      "label": "Expériences"
+    },
+    {
+      "id": "formation",
+      "label": "Formation"
+    },
+    {
+      "id": "competences",
+      "label": "Compétences"
+    },
+    {
+      "id": "langues",
+      "label": "Langues"
+    },
+    {
+      "id": "projets",
+      "label": "Projets"
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    }
+  ],
+  "header": {
+    "name": "Yunus Küçükçelebi",
+    "title": "Recherche de stage conventionné — Gestion de projets, RSE, Partenariats & Développement",
+    "intro": "Étudiant en management international, engagé dans la création de projets utiles et de partenariats durables.",
+    "badges": [
+      "Disponible dès le 15 février 2027 (3 à 6 mois)",
+      "Paris • Mobilité Île-de-France",
+      "Français C1 • Turc & Kurde natifs"
+    ],
+    "email": "yunuskucukcelebi49@gmail.com",
+    "linkedin": "https://www.linkedin.com",
+    "linkedinLabel": "LinkedIn",
+    "photo": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAABGqADAAQAAAABAAABkAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgBkAEaAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAAgICAgICAwICAwQDAwMEBQQEBAQFBgUFBQUFBggGBgYGBgYICAgICAgICAkJCQkJCQsLCwsLDAwMDAwMDAwMDP/bAEMBAgICAwMDBQMDBQwIBwgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDP/dAAQAEv/aAAwDAQACEQMRAD8A/fikxS0UAGBRSUcUALgUcUUhx3oAMCjAoyKWgBMCloooAKKKKACiiigBaSiigAopaTNABRRRQAcGk4pc0mcGgAwKMUmRR3xQAYFJjtTuKMigBABS4FLRQAUUlLQAUUUUAHSiiigAooooA//Q/fiiiigBKKWk4pgFFGKDjpQA2lFGPwopALRSZNGaAHUUlJmgBaWszVdY0vQ7KTUNYuorS2iUu8szhEVR1LMcAAdySAO5r84PjT/wUY8JeGIp9M+FVimtXSZU6nfB0sY2GM+XCpSWbHIJJiAIzhx1TkluXGEpOyP0R8UeKvD/AIN0iTXPEt7HY2aEIGfLNI7Z2xxRqC8kjYO1EBY9hXwH40/4KD/DzR75oraYwaenySyW6Jc3aiSMMkiO7LbF0JIaOH7SpGDvHIX8avjV+1L8R/i9rS33i/VZLxoN/wBms4j5NtaiX5WWKNDtUtgBm5YgcscA1853mtSwq0ty371hlnkziJXBY8dcsM8dMZzk9Icm9joVKMfi1Z+3tv8A8FNtE0u7dbttSvrYEjz59GtYRjkqwiXUYjnG3/lqQeeFI59i8Gf8FOv2fNckgtPEn9saOW4e9l08Paggfe22k91IAeuAGx0yetfzp2l+84E7K2HAw8oVpXHTcN/yqMDK8E/hgnGuvEM9y/l2m+48tseYxLgHHCgucE4HGFGfQGi7HyU+p/ZR8P8A4n/Dz4raMviD4deILDX7Ehdz2coZ4i4yFmiOJInI/gkVW9q7vpX8aPhzxT478JX8Gv6HqdxpV9bYMN3aTNb3EWem2RWRlyP7tfe/wq/4KV/tDeE5LfTvFl7ZeKbGLy1Lalbp54iBwQZrcxSM5HHmSNISeoo9p3JeGb+Fn9G1B6V8pfBD9sP4P/Gi1tLKLVItE8RT4jbSr9hE0k2QpW2mb93NubO1FYyY6qK+rDnNWmnsc8ouLtISilopkiUuKSloAXPNB96SgCmA6lptLQAUtFFABRRRSAKKKKAP/9H9+KKKKACkpM0diadgFzSAimmkH1pAPFJSUlNgLS4pKPakA6qOqajaaPpl3q1/KkNrZQSXE8srBESOJS7s7nhVABJJ4Aq5Xxd+298W/Bng74LeJfCN7q0aa/rFiYrSwiYmdwzqcvtI8uMjqWIyMgeyk7K5UVdpH5Iftg/tpat8U/EV1pfh+6nsfCmnTPHbQqfKkupEDobibBJ5BKogJCoT/EWJ/Oe+8XXl6rMXw0r4GMEIFH908YGByD2rl9XvLnVNRnt1DP1VQc9iQTx3P+etX4fC+sSBZPIfCg4JX68njuDXFKaWsmenCm7Wgiklw5kkuZv+BYzwcbcgDv071HcSi7vYYXIitw3mOVHAHU/X5UGfXPvWlN4c1GMFZomXdgHI4yP/ANX86mt/DV/cFWCtnaEzg8qFK8jGc4NUq8bbk/Vpt2sZV7evqX7kSFQVLuyg5WNRuYAE8k/dAz1C9KvaXqcOl2wuXRRKqYQJtYQqONqDnLkkZZhkE5IJLGu7tfhjrNzERDbEuxwCBwQcdxxz146/yxtQ+Hutw7mkgZiuMkKeTntwe5Hb3rP65C+5p9Qq7qJy8FzrXiO6ZpFkmRSoeNWVIIx0VZJXPzHHqc+55x19r4dlt08uO4s42bDkC4mYDHX7sbK2MfT69K4q90nXNPPlpE6hCVVVDBVGew7Z7n8PXNSBzC4l1CedHydwiQKAM8j079lwK1VaMtmZujKL1TPXtPutSsDIwaTYG+aWB9+0fdDblwR22rIFHHynNfpb+zl/wUR8ZfDFrPwz8UDJ4p8Mxp5azphdSt1JyCnmEeeEGchzk5wHG0CvyQjltSwl029kilxlS+Ac9xuTkk+4Nbematc3En2a9Gy5QjaEOxJU7gEY2k9+3PIxnBrF3Q2lKPLI/sp8FeNvCvxG8L2HjPwVqUOraPqUYlt7mA5Vh0ZWBwyOjZV0YBkYFWAIIHVYr+Yj9kn9rfxT+zn4xKTtPqngzWJ4xrOkHAaKRgq/a7bJCJMigk9BKi7JSNqSR/0v+Htf0bxXoll4k8PXS3mnajCs9vOgYbkcd1YBlYHhkYBlYFWAIIHVF3R59Sm4vU18UvalxTSRTMw60uKQU48UAJS5puaWmAtAOaZTloAdRRSUgFooooA//9L9+KTNLRQA2kPFPpp607gMpaXHFFACUUUuKQCUlPooA+Qv2w/2jk/Z++H0J0cxyeKfETS22kxvuxCkKg3N4wCOCIQ6AKcZZweQrY/nj8W+NL/X5rq/1y5m1XU9UZi8l3mWaaV25kkZjlnJ9c85Gcn5fUP27vjtcfEn9ovxUIJWOneG528OafHkDbFp0hjmcFDhhLdGaVWznayKenHj/wADPDE3jf4i6al7G0lraOJpARgYj6L+eB/LA4PFisQqdOVR7JHq4DDOrUhTW8mfT/wf/ZQgutOttb12EC4uVEnl7T+7Dc89u/Q59K+zNK/Zv8G21qsf2CIkrgkqO35HH416j4dS3t7SGOMcKuMcY9q7m11BSfvDAPOfT1r89rY+dad5yP06jgoUY8tKOx88ap+zX4KuwcafCpJ6hcHt3/xrn4/2Y/CaS7zZqD0YjjI69OPyxX18L21Y4BGPeqs91GPu85/z1qHW6Kb+8tLXWC+48E0X4I+GdKiCRWaZwQSxJY8Y5OfSs3WPgr4bvS3+iQkt1OzHT/PevoBriMHHGRioftEBOCM+1c85X3kdUG4rSOh8Z61+zrok4L/Y0PzZztBA9P8AGvn3xl+zJpbxuLe2UFRxhMHI6dq/UqdoHByBgjnNcTqdjaykrtUg1l7WrTfNCbNIwo1bqpTX3H4QeO/gbquhPJPaxMyDLAbcj6dM/wCHb1rwqRZrCTyb1XARsbiTvjP16lc4/Hj0r99/FHgfTdTieKSJWDDHTP61+fXxw/Z9KRz6roke2RMvgDqAOeMEfX8a+iyvP5cyp4jbufNZvw7TlF1cLo10Pj/TdUgu40TUXbzkJ+7gFy2MSJn5STt6nODgc/dH9EP/AATB+Mr+NPg5N8M9funfW/CUpe1WdiXm0idsQsm5mz5EoeJ1QBY1MWeXGf5trKO+0y4aK5gGCfKIJZdvPI6/dOM4ORxxyM19vfsVfGC5+GX7Sfg7WkZ007V71NB1OMsEX7NqO23XzGzykMpjnA2/8sguRX2kJWeh+f1lzJrqf1Q00mnY560ldJwCUZpP0p1ACUcUUlNAL3oHFLR3oYC0tIKWkAU3FOooA//T/fiiikNACZpB1o/nQKoBTTaCaSkA4UtJQKQDq5Lx74kbwb4F8R+L1jEp0PSb7UhGTgObS3efaTnjO3Ga64V5L8eYLm6+B3xDtbNN88/hXWoolIyC72EyqCMHIyemD9DSew0j+Oa9kuLvUnu7xmmkkkMkruSWY78FiSeWJJBJ4PfrX6J/sh6PGI7rWZgvmFQing4HsOMenQDr3zX54mM3k8fDfMXKpnP3mzjP45r9Kf2ZYJbPSyFV9hPB6Dnng9Sce3T86+bz+py4RxXU+x4bo82LUux912uqtEm3OPlGO+cdTWkmsHghiOwridzbQUB6f5/Sun0XSpbrGBkjHXv6e9fmkpybsj9VjThCPMzrLfUmlGYifqcj+VaAlmYZJ+br14q/puheUmXABz3Gc/5+lbMtnDGoUc+pHGa6YUJ2uzinVhf3TnPKLAsH+Y4woAz/ADqKWGZBuAPTkZ5/pW2bFTIHAAPYkjI/TvVtUhZdshHPGB/n+taKg5Ee110PPrq4vIc7cjPv/Sucu76Rf4j7ivV7rS4p9xJxjp7ZrhtZ8PyKGeIqQfTmuerh5pXOmlWg3ZnCy6gWbZ19x0/nXFeJ0t5reZZo96uMY4z35GR2rtZdOki3NJuGfw/nXF6zbSXOYQTkHjJHpU0ZuMkmbVqcXFuJ+Tvxo0C20HxFP5SAQTyMWVexbGe3fj9AT6ebeELtrPVLWdJfLmsZ0ngmADPG8ZEiYGQMgDIyeq+9fSH7R/h68spxJOhKv9yQ9OvfGAO+M5JJ+mfkyzma1nUP8pyAXPBOQQB9MZxj+tfqeXVfa4eLufjuaYb2GKnFrqf212Fyt7YW14gZVnhjlAbIYB1DcggHPPOQDVo1yPgDUjrPgPw3rDBQb7SLG5OzG399bo/y4yMc8c11te0j5ywlLSUUCClpKKAFpQab3oFMB9LSdqKACjJ9KWikB//U/fimnmlpMU0AlJTqbRuAlOpQKSkAlKM0lOFADjWJ4g0pNd0LUdEkyFv7Se2bGAcTRsh68d62zUE88NrE9xcyLFFGCzvIwVVA7kngCk/Ma8j+L7w5pL3Hiu30qZfm89onjPygNu2MPbp+H1r9hvBHhu18OeH7awtkEflx5baOSxGSST6/WvzL8YQWWg/tG+IILBQLK38T3y2/KtmA3bmMEqSM7CDxz/Kv1s0yAJpiTtxujUrx618PxI5S5Etj9I4S5YqpKW6N3TBYw2n27VLmO2tU2rvlYDcemBnrWHq3x++HXguUwPdJIwH/ACzwSBgf55xXzR4xi8X+ONXFnbXjwaXasRHFEML2yW34BJI4JP4Cuf1H4F6bqMIk1K/kaYZLRyzbwSe+eOfcV5NOjhMPFe2lr5HvTr4zEyaox08z6r/4aq8DX206deLuxgo4KHGM9cEZ+uP0rtfD/wAX9M1wBoJA244Hb8weh9Qa/Mi68B+G/DF41qL2ORlOQv2iPf14HABP416X4H1WO3vEs7KTazkLyQep4INcuMqUrc1Fv5nfg6NZ+7XUV6M/Sn/hJY5YPMQ4ByCew964HX/ifYaNkXLnKrlsDPA9Py5ra0Hww1zo0ck8hZmj3DBGTkCvkn4yx/2HcMLvBXJ27mP49OP1rj9rK8XLqdUaUHzJdDpvE37Wvh7QgdoknPTCjg+mMkfpXntp+2fb3d0wezkMK/KGBx9T1Iz7dK+Zb3XPBRuVGsSQ26E8+XGz4HTJ2g4+tem+GNf/AGeI7dI5tTsklB2p9oh8rJx3Mi+vvXuQq04QvKjKX9eR4tWnVc7LEQXl1PqbQ/j94W8TSw2d2n2YTrxKzDaDk43Fc46fh3rqrsRvIWiYMJBlWXpjqK8Ch+Hvg/XYRqeh3EUqOAyyW7jP1UgEdcdQa7XwPbapYSSaZcSvJbRtiLeN23uRuGfTvjJzXnYl4etFypaPsduG+sUpctXVdzkPjf4bg13wZePNHue2TzF6AEryf8/lX5M3MKi9SM5YeZtGPVuBwPTsK/az4v2/2b4e6tcAdLeQn2JXAz+NfkJ4a0KfW/Geh6ZG0Vu95qNpD51zgQR+bKqbpWPCoucsTxgHOK+n4aclRkm9L/ofHcXSjKtBxWtj+yLwtoVp4X8MaR4ZsM/ZtJsLaxhzyfLtoliTPJ7KK3ahtru1voEu7KZJ4JBlJImDow6cMpIPPpVjFfZK1tD8/d1o9xlAopRTJExRRRQAUUuKKAuFOFHNLTuAUn+elFHNID//1f34pKBQaAG0CiimAue9J1pOtFAC0tJ0o/CkA+vJfjrZavffCPxQug3H2a/trFr2GTG7/jzZbllwQQS6xlRx1Nes1w3xM+0/8K98SfZRmT+y7vj1Xym3499uce9cuOjzYarHvF/kd2WSccZRkuko77bo/ml+N3gW7e9i+KkVsIpL6RJLvyhhPMD7Gk256E4yT3POeTX6ReHI0vfB2lyEAGawgkbjnDRhvu9+v9K8E+Ix02x+HEnhrUVMsp0yQ5HVZJg0pbHfYWwOO1fRGjw2UHhXSbeWMPEtjbINpZXYiNcBfLwSTjAH8zxX51LGOthI87u4u34H69jMujh8xm6StGeq+9/ofMnjzxdd6GG0HwxZG71e8bZbo+8Jk9XJK8hcZIB4AyeK+Ztd+Cnxi8S7rzxJ4rimdmJ+yxSvBGinqojBRW687ucDrzX6dWPw80rU3kulto7UyKAy242SHBz+9nBDuR6FiOud2eOZ8S/BGxvgX/tK+iB6AlNgA7KNnT6mufD1Z0ffjFNvq1f7uxvVwtKtFU5yaXZNr77bn5cT/s+3GjXbT393aShrdkUQSsJFfeG8w7VOSMH5eeDjPFex/Cj4d6pb6rpxluRcmKUM0iK6Ar1Ctu4JHqABjtX2HoXwU8Naa+67Ml1yTmXHXpwoGOf513lj4Qt7Sfz4YVjA+SMdDycZ/wDr1rjMxq1o2nqPB5VhsNLmpJr1Z7roemQwaJa+Wq7BCCcdcd/r7nNfGfx78JJ4gmZIQxVXBITqVOQce/Oa+8dIAi0OGKTAkWPGByBx09TXgHinRWu9SlDYJDBoz2Kg8D2rnxVLkjCUd0aYN885qex+XSfCu307VZ73UJJB5kckapNChiSKZSjbdpGDhiA33u5NNs/2fvCusCKG51qUJGB8oCSF8Z2krtwMA4IBr9Mm8LaXfw/Z9RtFLDPLKD+PT8q50/BnwjcyMfs3zH/nmzKQevY/lmulZpXiv3bsZTyjC1HerTufEem/CnV/h68d18P9WmaMyL9otZ5kEcqscfu0IIjftycflX014NutQhgH9vW80M/G8PGzr6bfOUeWx91Fe4WPw08P6Xbh7e1SJ0H+sI/eHHTLj5j+JxXOzaZ9inIgI8oDJjIAx6FDj5eO2MH0HOfMxNSpL36i179Tqo0KcI+yg7Lt/l2OI+KlhJq3w08QRQ53LZSSqD/0zXf0xnnBFfG/wO+Gmn2507xrqcC3c+ZZrG3HJDRAqWbIxgEDZ7nPb5vvjWYkbRtQhc5Sa2dAe2GUqcjn1r50+CWu6XZ6NY6ZOGF9Y/uvmGI9mcjHTnkA+4ruji6lLAy5Hu/wscNHAU62YxlJX5Ytr1TR+kf7Dvi3xJ4l0HxZba/KGWyvrdoI1ACx+cJQwA+kajn0r7oNfEv7GelxaTZ+MYY1wWvrfn+8gM/ln8Vwfxr7ZzmvveHm3l9Jyd9/zZ+c8aKms6xHs1ZXX/pKExS4opPpXsnywhpR1pKKAFNFJzQPWmA+ijNHbmgBaTHvS0UgP//W/fekOaU9KO9NANopxptACYpaKD6UgEpaAKWhgL9Kq3NvFd28trcKHimRo3U9CrAgj8Qat03HNA07ao/Ez4oeDJy1zqKWRu400y7tSioXEd0Ld4ovM5GPnKkEng49K7nQ9QaXwfoV4xAkbTbdgBj7zQqCee+M/wCenufxk0mPQdf17T7aNbiO6uDdPCy/IROokC4/2c4GO2K+YPDd/J/Zkem3Cqk+m3U9q0bHtHKShweeUK44+navyqtS9kquH7P/AIB+3rFPEvD4uWzjZfdf9We76DqtvaxhZWA3DcQT1PfPHXtxXQzeJ9MnDpKvHGc/3fXGa8G1LWTHIu1hhQDz+uPXvXDeIfGCWds80sxA5yCRk/rXGsZKPuLY97C5fTqrnkz2bxP44sdNEhtFV5TkKq8nI+7nHY+v866TwzA/9hWup63On2q5CzsMjKb/AJgpA6bRgEetfJXhzW31m4bULgeYgJ2KTng+3+NZHj7xP4q0i8S70/WJrG1jUN5WxHUbRn5g6tkHGOoPpzV0ZTlNtIMbTpqnyRla3XuffM3iiwgdbdHBCjt1z6n1zXPLFBq88zrOuSDhSf8APP1r4g074zC/tlvZpk81UKykMFQOOuAx4B64yfTJ6nmLP4heOLzWGk0zV1gt8jMEMSlTnu7vuYkdtgUHHQVUalZykpx2Of2NHlj7Oe59gp4rl0XxHP4f1DayRv8AJIQCu1huC5z/AJ/CvT7XXtPaPzovL5PHzDp6ngfpXyfLdz3Fg1xeHdcnDPIRgswGAQOwwM4zVHQfH53tCzlpYzyrkgj05PHTpWCrSp3SR6UcNTqK19fzPra91q0YYOMbSTnIAznt3PtXnOoyRGf5SQAAMZycHp1/P8etefyeJt6gM4w+fwz3wD2rKGuiRQH+4ny7icYGRwTn9c/jUKu6mkkcOJw6p6xZ1HiPUhb6BfNIRiFGPJ4bgkc15f4a8Hzv4c8Mpb2rtqkSytcMqNtSCaZpYfMIG0EEvzjJBHsBa8XaoJtLmtVI/wBJ2xEnGTublcdT3HHuc8V658OLM22koskYtmubdFLjJYxmICPrjouDj1zXXNOGHUX1Z5mErJYyVWO8V+dj72/Zns4ofBmo3YRRNLqTRPIv8SwQRBfwDM5H1NfRwry/4NaEfD/w40eykCiSRJLh2Xnd58jOjHPU+WUH4V6j2r9Nyyl7PCUoPokfjud4hVsfXqLZyf3LQCabTjSV3HlBSU4mkFACUtLR34pgJ1p9FFDYBR+FFJgUgP/X/fej1ooNMBpooo9qAFzTaDS96AFFLTc0tFgFFBoFFAHzh8ZfhZ4h8S3g8R+ElgurkxKlxZTOImkZOEeJ3+TO3hg5UYUEHPFfnD8QvB3jL4X+MvsPiny4pdVVNVjitnEoQSgQlGIAzIDHJv2ErxkE5zX7WV+d/wC3l4fngh8LeOYMiGOWTTLsggEBwZoto6scedx/QmvncyymilVxME+ZrXt6n1WV57iH7HB1GuWL0dtfJX7HxVfa8jQNcsCo42g46yAMOnsexr5C+KPxM+y6sNNjdWC8sOy8nj1PQnp+FfSSsx8y0DKHKDcz4LFgdo2gDo3XPoRgV+efjfw3rV943vLLZKBJdyDLDAPTGB/6D3PGO1fJZZg6U68pVdkrn32a5piKWDhHD7ydj6A8OfGD7NboLON5Cx2Ajk5JIBUAY4GD0649zXGeJvEni3xvKJZoJpFbjy1BxgFV5wfmUZAye3pUum/D34jaLp6roei2V7GMMPtDOrZUjBwOvPT0r3Lw1pnimyt4rvxlpcumwkMzta25uIw+QyhRHuk55J+TrXre2pU1z0IL7zmoZfia8bYupL0SufM1v4Q8ZxaSwNrdfaLgu0YRGxggMNp9+3t3p2hX/ijTrxLrEsaoACHQ8AnkkH+IZxj3r61n1Lw+hi261qEInC74ZdIvWMfycrmMMCQflwp/QGsTVbjSIrYppLz6q7Rhokj02ZZHYNtK7JtjDaMEEgAjkZxWKxtTXmp/19x2zyGho6dWa/7dZxMPxqvJLZ47xWLjPLnJ+YbRjAA69CB0rzIfE1hr4vXncK2N0fVQvIOD9T+HPfrs+IvD3jW+nEHhnw5CqOwXfeo6ZTlshIm3KwYnHOAPxrgPEnwl8WaZZS6td+R58B8yRbYOqqBg4G4kk49/pW8Y4SWlSKXN5nk4uOZ0vehJtR12a/M+xvDHio6zaxvDIJkAyrrzjB2468HsRW7eanJDbB0cYdwORyFO3I7+p9PftXh/wK0zUNN0C6uNSUhbyUmJMHAQkLnHJ4I+7nJ54716nfSNcXKW/GyIpvcYAHIwc4yDjr3wMe9fOywsIYmUIu6TPdlj6lbCxnJWk0dC92s7WqhwJ2cAKm4hmyMgjPoRkepHXov6EeEP2efi1Fd2uga7b2VpZ2SpHJqyXCTRSou0EwRAictjO0Sxxg45I4z8O/CDTrrxP8YfBnh60iFwH1m0e7TAISGF1uZyd+BgxIxwc5GcAk1++NfWYDJ6OJpRlWvo/wCrnw+ZcQYjA1pRw9ryW7V7ea/plLTbCDStOtdLtd3k2cMcEe45bZGoVcn1wOTV3NFJ9a+sSSVkfCtttti96OgpOlFMQGlFJS0AFIBzQaBTAfRTc0tFgFpOKM80ZosB/9D99/pR1oopgIaSnGkxQgG0U4UhoAdS00U6gBKOaWgUgDFeJftD+B38ffCPXtGtV3XkEIv7TCM7GW1PmlEVWUlpEDxjB4LV7fimkdjUzgpRcX1LpzcJKa3R/N498ssZllKmTIjErZBcCQ4OCe4bPuMkcAVBfR6ZK+nXkkISWWYBpWxuO4Daxz1ACnI7+/WvZ/2pPhdqnwf+LF9b6bGU8PawJNR0osCVCyNvngXHH7hvkVfvbAnc5r5im16ZL6ELKXHDKWIRgBncyrjg8EdAcnAAr4HEZfONZwP0zC5rCdBVD7Q0zSba4sIFgjCOI9w3joe4bGR+tV7nxVLoExtXVoADjOMxtxyRuGOf51V8F6i76ZbpcyCWR1O8blPAzjgn0x6c9hXSazoL6pbtHLD5oK55GcjHuOK8JynRnyr8D7PCYn2iUov7zn4viLpDOQ0FqzZBJMYU7ep7Y7dain+IOmTBkRYIdxOGjjUZA6kH6Z964TXfh7K257a2ZZJCApX9RwffPpxWp4f8EpbLGbiASHIxvB649W6+ldUsTNRvzM6vrlbmcUom9CP7aXzbeLylyMtjkg9TkAjn2+ormfF1hYW+jPYyBW3kKXdeDnnkgdM9xXqER8pPIiCjamWIIIH+FfMXj/XGvtTntsHZbv5JZTlj8pOF3Dqc4wOBjvkiuXDwnXq6nBmWMVCm5Sd2yW8u7Sxso7a32+SsakKFIIbHAz15yPcfjWLDq0MVrcG5wGCfMrY43KCO/JAz16eprz1tYN84Jc+Uv3TnnoSOMDAByPwx0FY17rLfbTHbp8ruI41OSGdhs5wMgYI44P1xz7OHwGvI/U+WxOaJrnj6H6RfsDeGI/EXxf1PxXdMsyeH9MeSLb1W7vSIssQPmxEZQOe4OAcV+xmK/Ob9gPRIdI0vWNwxdSW9s8ucZYyMxJO3jjb09yea/RmvtMscXh4uPmfn+cOX1qSl5flf9RD9aKWjoa9A8sSkpaSgBaSijvQAtIaX3pDQAnWnCm04HincA70uaZRz60wP/9H99jmlBptJTAeTSDrTaWgBSRTaKKLAOHSnU3NH1oAcDRTe1LSAePWg036UuaAPjn9uH4ft42+Cs1/Y7Y9S8P3kN9by8B9j5hkhD4yFkLoSOmVUkHbivwHnvJJZI7t1HlA7GG0kKIyUcn5myQSQQOB6V/T38VdKi1z4ceI9PlBfOnzzIB1Mluvnx/8Aj6LX89vxY8JTaZePqVgqmK5ctMdgAjc5y3TC7v4skZ6kjJx4GY1FDFRhL7S09Vv+h9NldGU8HKcX8L19Ht+Nybwp4ov4reG7EqKADKd5KBFyCASvcBeMNjjAJ4z9F6B8S0ujBasy72j3Hk8YHfIGc445GO9fnnHrt74flMalmd18uJ14VQ57dSRuIzye47kDvNE8RQWFmGSQs+0bj04Y9WBxx1JB5ySO9ePi8Gl76W59HlmYNe5J2PvyfxPpjHypG3FjuRjsAIO7gDsRjGeo98HOTeeJrDT5HhaQOqI+cDoAQNx4yAeecHgZ9K+Om8cTwoZZmZCuOHySBnOAOvHf3/SKTxvM1q/2p2BnT5yfvbRgITkegHB4rzfq7b1R7v12O6ke8+KvH8M2nZg228gaRSGBOTG21Sc+vBGB0PFfMXi/xMZwxA53MAQcHzCcjcc85GACQf0rkdc8ZmNUUksFDMg3fNs+6u05yeuev49a8tn1C+vLgzS7nkYsFVlJIAYDj6fgc16uEwMYLmtY+ZzLMpVpciZ2kmrC1jMcxBOHyqsNzOcBRz6ZwD+Vew/Cvwpea3qMepXsRRUYtgqMZOSN27k5HYdeD715t4T8DTaxeLdXykMrFiCAMqeij/a7cZ7Yr9PP2a/gvN4p1FZruNodH051N7Njb5zcMturDGXYEF8ElFOc5ZSc61V1JrDYbWT6m+Fw8aNN4vF6QitF3fT5n2h+zN4TvvDfhCXXJALa81gqYPNVnVYIlKwuyZQkMzMxAYblIwRmug/Z8/aY0n4zal4g8Ba9ZR6B4/8AB1xPaa3pCzCaFzbTtbS3NlIQryQCRQGyuYy6Algys3qupalpnh7RbjU7uSKy0/TLZ5pXbCRQwQIWZieiqirn0AFfzGaR+0X4l8M/tG3f7QHhbdFdTa/eaotrKRtls7yZzJZzYBGHgcxMRyPvKQwUj7bD4SNChGlHofBYzEyxNedeW7d/+B9x/WBSZrzb4R/Fjwd8bPAWm/ELwRdC4sL9MSxMR59pcqB51rcIM7ZYycEdGBV0LIysfSTxVWOVCUZopvvQAuaWkooAXNFNpaAFopKdTASkpTSUgP/S/fWkoo+tABRS0lABS0CkoAKcOB1pBRQApNOFMp9ACGk7c0MarzXENtDJcXMiwwxKXkkdgqIqjLMzHgADkk8UAUNZmEOm3LFd4MbgrjIPykkH6jivxm8XeGbXWbSVDGsqTKAB1DLnjkEdvf8ApX6PeBvjz4W+L3xA8aeDvBUseoaV4Mj02GfU4XDwXd5f/aTKkDqSGjhWFV3g/MzNjKhWb4v8V6LJ4c8W6z4MuIxG2mzl7QAFVksZiZLVkzjcEQ+Ux6b0b0r5LiuM4wpVo7Jv8bf5H23BsoynWoy3aT+Svf8AM/NDxT8N77TdQZoI/MtdrsI5OCqgcDKr1x9AeO/B4OHQ7aRybGd7N/lzHgfKMlQSScZIzgkY9e5r9FfE3h21vIHjljDB+u4A9iDyfY/56V8+eJPh0Jj5kMQOeS3J+bPbGNucdePT2rw6edSslM+kqZFGUm6aPm1tP1Q7J5pw6qFky4IHBAyQATyeQSemOM9cW7h1O4Gy5uhAFQjaifMBg5Bxn6HP4diffR4Abd5qjyycEkEryCSOgGep6HHTjk1WPgu0iIkkADjDgLwQ2STgjB4OOvoK0/timv8AhjP+waz0/U+erTwvearJtVHAYFTM6kkjA+UADv1z0z+Q9D0DwLb2cgedFfGGLEZJHoeTweM8/j1r0+306EPFbWcBeaR1jijiUtJI7naqgKMliTgAZJJ4zX3Z8EP2SLvVja+KfinG1rZ4EsOiglZpf7pvGHKDHPlKdx4DlcMhulWxWOl7OirIK2FwOWQ9tipXfRdX6I8v/Z8+A2ufEG8ivEjk0/w9DI3n6iyj95tYh4rUMD5kmcqZCCiYOcn5G/Wrw9oOjeFtHttC0G2S0sbRNscSZPfLMxJJZmJJZmJZiSScmpNOsLLS7KDTdNgitbS2jWKGGFAkcaIMKiIuAFUAAADAHArlfiV8QvDvwr8Dav498UziDTtHtmnkwRvkYcRxRhiAZJHKoi5GWYCvsMryunhY+7rJ7v8ArofA5xnVbHzvLSC2iv61Z8Gf8FH/ANoVfBPgSH4N+HrnZrPi2IyaiUOGt9JVirKSCCDdOpj6EGNZVOMg1+EaP8/Heu0+KfxI8QfFv4ga18Q/Er7r3WblpfLBykEKgJBAnAykUYVFJGTjJJYkniIhz2r173Z46Pt39jf9qbVv2cvHfnXvmXnhHWjHBrdivLKik7Lu3HTzock7TxIhZDglXT+mHw74i0PxdoVj4n8M30OpaVqUC3FpdQNujlicZDA/oQRkHIIBBr+Nm1ODz3r7z/Za/bL8Y/s4wz+HvssOv+Gb2X7S+m3M0kTwSAEM9pMNyxGTK+YGicNtGApySSj2Gz+ks0lfKvwb/bK+B/xnkt9M0zVToet3BVE0vV9tvLK7MqKtvNuaGYszYRFfzG67BX1ZjFZNCCko/wA9aKAAUtJRQAU6k96KACkyaWkoA//T/fSlpKKACikpaAD2opDQKAFozzRXkfxG+O3wk+E0bf8ACeeJbPT7hVDfYlYz3pDAlT9mhDyhWxw7KF9TQB66KwvE/irwz4L0ebxB4u1Wz0bTYMCS7vp0giUt91d8hA3MeFUck8AZr8nPi7/wU8YJNpfwd8PmDcCo1TWdryLlSCYrOFmQMpwytJK6n+KOvy0+Jvxi8f8AxW1htb8c63eazdEt5ZuJMxwq53FYYlxHCmedkaqvtWkabe40fsH8Z/8Agpn4I8PLNpfwc00+Irz7qanqCyW9gG+Ugx2/yXEwxuUhzBggEbhX5Y/Fb9o/4wfFJJL/AOIXia7vogwe302Nhb2ETJna4tYdkRdAxAcqX55Y14JYI8s25mJwev8AhnpWV4kknuZYrK0Qy3EriKGOMFmJPAVB1JJOOmSfyquRILH7e/8ABKvT4br4NeLvFLKftOoeKJLR2P8AFHaWVs6Y9g1w9fWXx++Gdz4k0uLxj4eg8zX9CRyI1B3XlmeZrbA+84xvhyD842jaHY1R/Y0+E5+DHwE8OeE7lAuoXKy6lqJH8V3dvubnAyFQIgPoor6lmiDgqe/rXLi8LDEUpUai0Z04LF1MLXjXpPVf1b0Z+SwurPVrKO+tCskcoDAg57fpiuM1K3WDdkYUjpjIr7L+K/wWkstUu/Ffg2IMZg01/pUQ+aXH3ri3jXkv/wA9EUfP94Dfu3/MOuaHqa2xvZ9Pu4YDjDyQSouGIAwWXBya/KMflOIwtR05RuujWzR+zZXm+FxdONWnKz6pvVPt/kzxTUSpJwMqOox+dHhH4deMPibqp0vwfZeaFP8ApF5NlLW3B7ySYwScghFBc8kLgEj6s+Hf7M2teJ7iPVvG8c2laRu3C0IMd5c4PQqcGFCe5G8j7oGQ9fcnh/wtovhbS4NE8P2UVhZWy7YoYV2qM8knuWY8sxySSSSSa9bKOGqla1XELlj26v8AyR4+e8W0cPejhLSn36L/ADf4fkeE/CD9nTwb8LlTUmQavrxXD6jcIAYyVwVt4+RCpBOcEuQcMxGAPoxI8dqtJDipdm0V99h8LToxUKasj8wxWKq4io6taXM2VmIRSx4AGa/A7/goX+0nJ8RfGzfCDwvcn/hHvC1yf7QdMbbzVEBVl3AklLYEx4+X96XyDtRq/Sz9tb9oJfgZ8K5/7GnCeJ/EG+x0hRtLRMV/fXe0nlYEYEcMPMaMEYJr+a6dpXuDcTMztKxZmY5YueTnPPPXNdeysc1iVRnirMYA6HiqyDp7irarziqiM0IHwcnmnyXhN0qrj5Ezn/eOMf8AjtVUyOQORjGPpVYFjdy89Cqg+20H+pqh2O803UpIWDRsVY+/c1+g3wA/b0+J3wmW20LxG58XeGowsYs7yVhdWsarsUWl0QzKq4GInDoFG1AmS1fmpbylQCOtb1rcnOMkUWT3E0f1TfB79pL4R/HC1jPgrWUXUipaTSL3bb6jHgbm/cliJQo5Z4WdB3YHivd6/kT0jWrmwmjubWV4pYmDo6MVZWU5DKRyCDyDX6DfBz/goL8W/AYh0zxoU8aaQnGL6Qx6hGvP3L4Bmfk5JnSUkAAMoqJU+wj95s0Dmvlz4b/ti/AP4kWsbQeJINAvmXdJY64yWMiHOABK7eRIT2CSs2OoHSvp+J45o1lhYSRuAyspyrA8ggjIIPrWbVgJqSkzSikAtGTRSc0Af//U/fSiiigApuadTCQAWY4AyST0AFAEc00NtDJc3MixQxKXkkkYKqIoyzMxIAAHJJ6CvjH4nft3/AzwHbXEPhzUP+Ex1WJii2+mEi13AZ3NfMpiKHs0PmnPbHNfmz+2j+2LqHxl8S3nwu+H120HgDRZtt7PC+DrlzG3ys7KcG1RhuijyQ+BI+SY1i+Bp9Rc5G78K2hSursVz7h+LH7d/wAb/H7zWum6t/wi2lufktdF3W8uFJwXvMm4LEHDBXRGx9wV8Q3+uXN1IzTSM7MSSWOck9SSfWsaW6Lc555rPaTJ69cVoklsFyS4mZ+fU9ap27F5jC2duAc/41JJMIRt6seijqfrUkCnocAk84HehjubUZFvA9w3CqOPqen+f8j6N/Ye+ER+L3xrTxFqcPm6L4SK3km4ZSS7JP2ZOePlIMnsVHrXyt4hunitI7C3UmWXChVGSWbgAAd6/oH/AGHvgtH8Kfg9p0N3CF1TVv8AiYXzY+YySgYUnuEXCj6VPWwLa593WluLa1ggQYEcaKB9FAr8xP2yf27tR+Gut3Pwr+DnkN4gsgBq2sTqJI7KR1DC3t42BV5gCGd3BRM7cMxOz76+LvjyL4feDLzV48G9kRobROMmVhgHqOF6n88Gv5j/AI4Wd5ZfEm9vL53aTVAl4znq7yDa7E+pZSa5XUvPlNIU24OfQdN8W/ibd+LR4/udfvLvXRIswu7u4munVlbcoRbh3VUBJxGqhBnAXHFe6aT+31+0ToTW4lvdKvxBKkjtdabATIqEExt9n8nCtjBKlWx0YV8fNMsEY5HT6enrXK3+oqMgEDOKuUUug+a5/Vz8C/jX4Q/aA+H1n478JN5Qb9xf2DOHlsLxFBlt5CAM4yCj7RvQq2BnA9eMVfyl/s0ftReJ/wBmz4l23ijSTLeaDfMlvr+lKfkvLMNncqsdonhyXgfIIJKE7HcN/U14M8YeGfiH4W03xn4PvU1DR9WgW4tZ1BUlTwVdGAZJEYFHjcB0cFWAYEVKZElbY2PL4rL1W+tdLsJ7+9lSCC3jaWSR2CoiINzMzHAAAGSfSt5wFGelflx/wUh+PZ8F+BYvhNoFz5eseK42a9KNh4NKVir5wQR9pcGIZBVkWYHBxWke7IPyn/ao+N938ePi1qfihJH/ALFsybDRYW4CWcTHEhBVSHnYtKwYFl3BMkIK+a2AcHIzmpW5JNNC5PIoXcYsXHyMeR69/wAv1q+gHU+nWqW0HjPTp7e/+f8A9eHf3msrcfZbWEBSMiY/dI+vPPqCP6VSYHWrIijLMB06mqMUivLIynILnB+nFcyui3N03/ExupJM8lFO1fyrqLa3jtolghUKiAACnqNsvxHA/wDr1pQybcCspTyPerUbc9qsZ0cFxggnnH41vW92Uwc+nf8ACuOjlx06f1rRjuOmKESdymoN0Z8j65/nXuvwi/aK+K/wZv47jwPrk0VkJfNn0u6LT6dcZK7/ADLdjgM4UKZIykoHAcV8wR3QBIBB561oRX+OM0b7k3Z/Rp8Ff23Pg/8AFDSIY/E+p2vg7xCo23FlqdwsVq7DHz215JtjZWJ4RysgORtYAO32TFJHPEs8DrJHIoZHQhlZTyCCOCD2NfyIJqhACk8fn+lfTHwP/a4+J3wFnS18NXsd7orvvuND1AtLaOTnc0WDvgkOc7oiAzBd6uBtrOVPsO5/S1RXzR+z1+1V8Mf2htKT+wbldL8RRIDd6Ddyp9qQgZd7cjAuIRz+8QAgY3ohIFfS3FZ2Yz//1f30paSigBDX59/8FGfjlN8J/gmfCujTmDWfHLT6esg6xadCim/dTgjLrJHBjg7ZWZTla/QTH4V/Nv8A8FLviWvj39oe98NWUySWHhW2ttCQxOXRpyTPeMRnCyJLM0Dgf88hnpVQV2B8W6S7w6cpb79wTNJ65bkA/RcL+FPeU/nVYvxge4poPOegzXUgsTbyRyageTahIzzxxximn0H6elRH95IExwvH09aARJDHl/Mb8K1rXAbzDyF5NUlwoxj/APXS6hcCz09mzhn/AJCkFrnr37N3gc/FH45aTaXKeZp+mTLdzgjKllb92p9Mtz/wE1/Tn4fsY7LTYbeJQFjRVAHHAGOK/GD/AIJufDO4mF54yuYSBcy7ldh/CuQoH6kfWv27totkIX0GKi+7Y5dj5j+Mek6n4t1CO1kVvKj3BE6gDOAePXr+Nfit+2f4f/4R34q6TpTLsJ0CCc9s5u7lR/6DX9FmoabBNIZWQFvUiv51P26PFmj/ABD+Peo6h4Xup7aDQLVNEZ9ySQ3E9pLKZpEUr8qb3KDaxDbd4Pz4GCopS50be2bhyI+JtW1DDEdSOB+FczBZalrd3FYadDJc3E7hI4o13O7HoABT9QW4SZvNkSTHVlyv/jpz/Ov1W/Yj/Z3t7rTbHxrcxR3l7qyedHLtylrb5wFBP8RIJbGOeOi5Kd3tuSrdTjPgF+xDdXX2TXvGOHvpdsjW6/NHaR+pPRpT0HYHpnGa/W34URQfCJYPDOl25Tw++BJEoJ8qQ4HnKOpJx8/dhzyQK9I0bwvZaJZrY2acHlnP3mbpkn/OK3I/D0GwvKucjvSjQ15mynVVuW2h0njLxjoPg7wpqHjLXLuODSdNtZLye4zuUQxoXJAXJbgcAZJ4A5Nfys/G74p6v8ZviXrnxC1fdG+qXBNvbkhvs1rGNlvACAAfLjCgsFG5sseWNfpV/wAFHPide+HNH0j4L6bqLsuqD+1b+3XgR2qSEW0bHGCJJldwoOV8sZGGXH4+tycfz71pbozCy6Ee0nk96kC/jQBQ+8Y2gFR19R9B/wDqqhi7Ocj0pQoJKuMg/pQDu9PbHfP86kCgfMeg600gGmPyv9pDwG/ofepF6DBx71gR3kmp32YP+PWEkZHSRuhI9vT866ADjkU0CRIgxgj9enXipAcf/WqLcOhpwOORyD/jVIdrlyM85PHepxKV5BrPVhjjAH+etO8zgYpg+xq/aDtwTnPWm/a2yFUfMeg7fU1kPPtTHPPA96aJPIUk/eb7xz+gpNktdjckvxAhCsSwHJ/mK5651aQsdp/Gs26vCzEDkf5+tZ+CazcuwJHXaN4s1vQdStdX0W8nsb6zmSe3ubeRopoZY2DpJHIhDKysAVYEEHnrX6R6Z/wVf/aBsNNtLG60nwxfzW0EcMl3cWd0Jrh0UK00ohuY4w7kbmCIq5J2qBgV+Wak07H+z+tRdgf/1v31pMCiloAguJ4bS3lurhgkUKNJI54CooyxPsAK/jm8eeJb3xv8RdT8V6nj7VrOoXmqXOBgebdSPM/H++9f1d/tFasdD+AfxF1RJTDJD4W1fypAdpWV7ORIiD67yuPev5G4W87WZJP7kbf+PMP8K0p73GjoB7j/ACam/hyO5qKPkgfQVYPbPTtWyERHpnHvn2pkCgDJ71LPhY8dzxURfamBTAtRfPIBWVqkM+ralaaLZDdNdTRwRj1Z2Cj9TWvbHZE8x4wP1r2P9lTwI/xE+OGlxOhe20wm7mOMqSDtUH0JJJH+7USfQD97/wBl74d2nw9+GGj6NDEEZLdC5xyWIHWvqEDAxiuc8PWa2VhDAgwEQAD6CulOAtKemhN+55T8Z/iDZ/Cr4ZeIvHt26K+lWUj2qyKzLJeSfu7WIheSHmZFJ7AljgAkfyseIb2WeWZgSzOSxySx568nmv1A/wCChvx1Pi7xcvwq0S4B0jwxKTebG4n1TaVkyQcEW6sYhwCHMucjGPyxuQZGbHfoM1MvhLgup5y1jNcXW1u/qa/pE/YGghT9mPwpLsHm4v0dh1Pl6hcRrz7KoFfz8xWfO/bznrj9e1f0K/sCoJf2avC6n+GbU8j6alcUoRCbPsuztN3zuKqeJ9b0nwroGo+JNemFrpuk2k17dzEFtkFuhkkbC5Y4VTgAEnoBmunVFRM1+WP/AAUx+NH/AAj3g3TPg1o8+2+8RldR1UDqunW8h8iM5H/Le4TdlWyBAQRh+dGyD8hPjL8StW+LnxI1/wCIesgpPrN20qQkqwgtkAitrfcqoG8mFUj37QW27jySa8tXJ/GnSvvfI6U9FwP54FZlDlXPP609hkinYGD29KUdf84qkgREIwCcd+T6E/T/AD3rA1S6knmGk2hO5x+/Yfwof4fqR+n1rU1K9Gn2/mAbpGO2NB3Y9P8A69UNKsXiQz3B3TSnc7HuT/npR1sBfs7WO2hWJFAX1rRCj6dqaoAINPzjg/XNUFxOBg8803tQTk+tNZjzg4/Chsd7DwR0H40xnxkt/LFMJ/KqkrE/Kh+Zjgf59qVwuSoxLGU9E4XHr3NU553z+dPlljRRGrHCjH/1/es4vuPHNQ2SIBuOT61Oq+ntUA4xkGp1Y8YqNxjvrTto9KjeN2XcBzVUyMDg072A/9f99BRmiigD4c/4KKeK4vDP7LHiKzaQxz+ILqw0qAg4JY3C3ci/RobeQGv5ltK+a9u368Rj/wBCzX7rf8FafE1xbeDfAXhCNx5WoX2o6lKued9jDFBEcfS6kFfhVoo+S5f1m2/kgP8AWtIDOmi/zmrPHU9KrRYA+tSFto4rYdivcyfOq56c/jVcNvOM9e3amTSZk47D1qa2UtIPT2piSLF9J9nsgvryfw+lfqZ/wTS+H3/Ev1XxzdREPf3PlQue8MA2gj/gZkB+lflJrkv/ACzGeAFxX9G37G3gQeDPhHoOmywiKcWsbzD/AKbOA8v/AI+WpR3A+zbSPaij0ArgPjH8Qbf4WfDHxH49n2ltIsXkt0dWZJLuTEVrG4XB2vO6KxBGAc5FekIu1ffFfmR/wUp+IK6Z4M8OfDq2lIk1e8k1K7Ecm0/Z7NfLijkQdUkklLLnjdDnqOIesiPI/GjxRq93q2o3GpahO9xcXMrzTSysWeSR2LMzMTyzNkknqTXFqm85Peta7ZmJ6gE9ATVCJSOTlh1//XSkuhqlYnjgAGSOP/11/RR+xZpEWkfAPwlbQDCTWEd5z/evP9JfP/ApDX88sNpcX7xaZYDfc3ssdtCpwMyzMI0GfdiK/p9+C+jponw/0m1jjEaJboERRgKgACgD0A6VcSZHouuazpnh/SL7XdZuEs9O0y2lvLueTISKC3jMksjY7Kqkn2r+Vr47/FPU/jD8UPEHxB1INH/a12zW8DFf9HtIwIraDKBQTHCqKzBRvILHknP7Ff8ABSb41f8ACGfDSy+FWj3GzVfF7+dfbGw8Wl2zgkHBDL9omCoDgqyRyqetfgjLJvk+p/GpkKK6jVBJHr/hVlcn/P8AOoUHerKjtx/+qkkMXOMY/nQ0iRqXY4CjPXp707AOM+naub1SZ72caXCcLwZiP7v938e/t9abYMitd+q3h1CQfuU4hU+n978f5V0iDA7VBbwpDGI0AGBjt29qtA0JD2FwAO/p7Uxm4+nv/n/69DP/APrqHJHHt2phYfn1PNMZsD+WfemgjHJpjNg1JIjsMdulVI5MvJKTwnyj/ePJ/IYFNupxGhYnoM1XYtFAkTH5up/3jyaTYxJZg5ORVfcD+FQuxY05VNZtjaJlIzn+tSI3PWoQMHjj6mpkB4xxTQjYtSo4bpWl9kgPPPP+fWsaEjPBrQEjetUI/9D99KKKWgD8Cv8AgrHrUsvxl8MaHvzDZ+F4pwmeFkub26Vzj1Kwp+lflVouTbynpumZv0Uf0r7u/wCClmsTX/7U/iaxlYldLs9KtYwT0R7CG5I/76mY18H6M2LZe/zOT+dVEZ0wPy8cfSopGOD70jNwR1A7dKgdxwPcCtkwuQZDOx9zWnZIA2ew5/rzWVFyTnmtSJ9sbEdl6/Wm2Js3PAugHxh8S/Dnhzy/OS91GBZk9YVcPN+UYY1/U78OdKTTNAtLZVwEiUY/Cv51/wBivw3H4k/aAsLmVWI0q1nu09N7FbfB/wCAyt+Vf0paDCIrSNAMAKP0o2QpPSxvNwM1/PB+3V4+HjX9oXXoYZVltPDqQ6JbtggqbZS9yrc4JW6kmXPoK/f/AMVeINP8LeHdT8SaoxSy0mznvrllGSsNtG0shA9Qqk1/KZ4s12/8S6/qev6nKZr3U7ua9uJDxvmuJDJI3TuzE1MNNRROakODkjIzjgkGpEKdcevX/wDVUO4M3PVT7Nn8akChhy2MZ6ZAplo9Y+B3h4eL/jL4Q8PlWKy6kk7bOcfZUa4Un23ooNf04aelpouiRi4dLe2s4N0kkjBI4441yzMxICqACSScAV+Df/BPTwx/wkHx0utXdQ8Wi6Ye2cSXUq7CPTiF/wA6/QP/AIKE/GT/AIVl8Em8H6XN5eseOGk01MHDJp0YU378qykOrJbkHBxMWU5WjoTLV2Pxj/af+MV18bPjDr/jjzH/ALPln+y6VE+5fJ062/d2y7GZwjOo82VVO3zXcjrXzouSc9fepJ5DI53HPNEa9yKzG2WE4/CplOMfTrTEHf09aezeWCTxj6fWr2GUNSvBZ2zMPmcnaq9yx6CqWmWjQx+bMd0shLOc9z/niqMTHU743B/1MBKx+jHu39BXQpgDPoKS7hckHTHWgtgcfjURbrjP9KjZxkD+tO4rj2ckkGoy34Zpu7qc+lRM/HPXt0qGwJS+OtV5HbHHT+VRs+evOaqyyhQT/Wk5AQysZrmKPn72449F559jjFPmfc7E+tU7RszT3DDO0CNTnueWH8qfvyxz0qXohokCkjnip8L9KhDcE8il3H15oQiXPPXpTlxx+tRA04Gi4y9EwBzVwOuBway42IFWfM9qpCP/0f30paT60hIAJPQUAfygftp+J7jxR+0t8R9RueHg16704Y/556Y32CP/AMchFfNmiPm2Bz0dv8/rXS/FTxNP4x8b+IfFtwNsut6pe6jIB2a7nedv1auP8Pvm3kH92Yn8No/+vTRTOq3+/rx1xUT+q8nrTc89TTWOD9a2WwBExySe9XGfbA2Oc1mxv6damd/3RHOTVBY/R7/gm3oxuvFXijV5I9yp9jgjkI6Eea0ig/ihP4V+8unYjt1HsK/ID/gnFoU1j4GutTmTC6jqk80Tf3o0SOD9Hiev17s2JiUZ7U7e6Qz5M/bn8c/8IZ+zr4iWG6a1vNea30a1Krnf9qfdcxn0DWkc4J/Dqa/nOncM5BYN9fl96/X/AP4KieM2Sz8F+Abe6G2V7zV7u3GNwMYS3tJD3AO+5A9efSvxxDlpOv0yM/1qHpoOK0NCMfNx056c9qSXGOoznP8AnpSKXHpj2z/+qq91NsjYkYGDnj/69NjP11/4Jc+GANM8YeNZEIa5v47BGx1S2iV+Dz/FKwr4Y/bb+NC/GL456zqOmXAn0PRP+JPpJQq0b29qzB50ZOHWeZpJUbrsZAfuivszwJ43f9nj/gnvH4itZTb6/wCMDcWumSRl0lWbU5JXE6OhDI8FoHkR84Dqg7ivxzuZTJIWJ96mbskgj1Y1Tk5q1H64xVWPk4Pf0q2vI9qSBFgHGD1rnNYunkZLCA/vJvvEfwp/Ef6Cta8uo7WBpXOAo/lWBpkMkjvf3H+slPAP8KjoP896b10Ga9rbpbwrEgACjAFWw/BJAqLjv39qjZ/0oYn2HM3BwajLnNR7jn8OlQs//wCqlcQ9pMA8dagaT3/Kq8suDzVcSA+9RcaRbaXg1l3c4AOOKllkIXrWJeTHYdvXoB656UhpGvZkpaKT/wAtCX475OB+gFSg4PNNC4VYh0VQB9BxUoUjk0MB2Rj6CkyQc80mKBz/AI9aPIGP3EU/dg47VH9eaBkYoEXYzkZzipsrVOM9Oas/56VSEf/S/fSvOvi/4in8IfCbxp4rtSBPo/h7VL6In/npb2kkif8AjygV6LXyP+3Z4gm8Ofso+Pry2fZLc2trYLn+Jb29gtpQP+2TvQB/K1rDB5XPByareG3HmXSe6Ef+PZ/pRqTbiSDWdoEuzVzH2kjIA9SCD/LNAzuumSOtRSkDp64qR/qOpFU5nwprSLAbG3JFSTvtg3Dvx9apqfnwcdf5U66c+SAevNU2DZ+4n/BO++jvvg/ZRIctY3l5bv7MZ2m/lKK/U2y/1IPtX49f8EyL9JPh9rljuzJBr0zle4SS1tsH81av1/t3CW+7A6Vp9lGbP59/+Chfi+XxH+0dqunAo0Ph6wsdLiZTnI8r7ZJn3WS4dfwr4WgYhiTkj/PavQ/jT4ri8afFXxd4qt3aSDVtb1C7h3HOIZbh2iXOf4UKgewrz23U7QccD6f41m9zToaG5MZw/wCQrD1m68mymYf3OM471qSNgcbSM+u08exrCupf9LtWZBIkU8cssbn5WSNgzKcdmA2/jRJiR9Q/tQ+PhdweCvg/psofS/h1oVtp7bCGD6jNDG142Rg5QLHCVb7rxv618ig5NWNU1K71W/uNRv5XnubmV5ZZZGLO8jkszMx5JYnJJ71SVv06/wCRWbd2BcXirAIVcnsO9U1OOn61Q1K8eKIQw4Mrnao+vf8AAU7gZ95MdSvxarzDAQZPduoH4dTW9HtRdoOMelZlrYx2kQEf325Zjk5J6nk1OS+Oo6eg/wAKL2Hqi20g6571C0oxjI/CqDvMCdrsB7HFRmSYggyOR7k0uYRolmIJ2kj6E1SlmI42kfXj+dVXGc5wfqarPjnGKTYWHSySsTtUD33KR+hpQ5gXMjIxPACls+nPAqLOBgdKqsf3gHGBU3H5E0shNZTEvcRLn+MH8uT/ACq1K3FUYWBvogSCASf0NMbOqTpkj8akDcVAh3dKsKuBmgOg0DI9jTsc8cClOPSjr0oEKBS49aVT/wDW7Uv+eKe4iLODkVLvPv8A5/CkK+lRc0Af/9P99K/ND/gqh4hbS/2d9M0eKXa+r+JbSN0z9+CC2uZm/ASLEfyr9L/rX4p/8Fd/EKbvhx4XilO9F1a+niHpIbaKBiP+ASgUDW5+Hd+/XmsLT5TDrNrJ0zKEP0f5T/Ote9Oc5Nc4z+VcxSf3JFb8iDQUz1iToeOhrMlbg1puRmUEEYrKl6Z6Zq0xPQiVi2D7D/69LcN+7Xr9KhjPGB0Ukf1z+tPmO5QadxH6hf8ABMPVvJ1/xnpLvw402eNCe/8ApCyMB/3xn8K/ZH4keJZvCHwt8U+K7bmbR9Fv7+MdfntrZ5V/Va/n8/4J+6+NI+P4spJdialpNxCqZwGkSWGVfyRXx+NfsL+2b4iuNC/Za8ZXVpL5UtxbWtnnONyXd5Dbyr+McjD6VtH4UTbU/nEm5kYseue3+GauwYUZVgcdM8f0rKDs74IxnvgkVrAbY8EqfUVlHVtlsZcSBl4bJ9MVzdzLgsepPHPX1x/KtO7lySB/PNc9dy9h+P1PalJiINwJGakB9M/4VTDZNWUPc1CY7EzyrEhYnoM1jWeby5a9cfLysY/2fX8ah1Odp5VsY+sn3z6L3/PpV+CNIo1VRkAep7e2aaA0MjjmoJCvrz/n1qB9mOUU/VR/WqxCqSVVV+gH9KLgSSzQD7zr+YqETRMPlYN9Dmm+Y/Y4HWomZ+5NSwYSTL/db8EY/wBKgZzjKqSPfA/nSknrzUZGOaBjGkYr0A9if8M1EMn5z1pxGfWm9hQNEEx+U1jxy4vo/XJFaVwcKc96xLX59Ti68En9DQSehwYVB64qYtg8dqpxtkA/pUvJ6mmDJSc/Sl71Guc08Dg0BoPBA4qXb/KoF685/Cph70CHHNMwPepeMfSm4FNCP//U/fSv52P+Cq/iODVv2iLHSIHJ/sTw3ZWsy9lmmnuLr9Y5o6/onr+Vf9u3xVH4t/ao+IWowgqltqY0sA/3tLgjsHP4tAx/GgaPjC6PXmuWvOtdNdHI65rmrsZJz2oGj1SGXzl84H5ZYlkX/gQB/lVKZsDPeoNGuGm0m0c8ERGM/wDAGKj9BUk3pTW4rXKaH5yOxGfyOP61OSCOT0qqXCurD1AyffipicjOf8mne+gmezfs1a4vh34/+CNTdtqtqQtfTm7je2X/AMekFfrt/wAFGtduLb9nrSbS2k2rf69ZwzLnh41trmYA/R41P4V+F2ha2/hrxHpPiOIZfSr+2vVHcm3lWQY/75r9Vv8Agov4uMvgvwD4dicNFfXN1fE54zaQxxr+lwa1i/cYPc/LS1bc3Xr6Z/wrVlLAAhcfjg/rWbYgqoOCR9P8Dz+FT3ciLxjkdTg/1pR0Q2UbqVCdueec9q5u6fexPqSauyThjIQfujA+p61ksxZjWTGiRefai4uFt4WdiMKCT+VAOwZNYN3K17eLaLyiEM/17D+tIRd06Fn3Xc335Oceg7CtjjgVDEoRQvp+dSk8de/egGMJz7e1VmA9cVKT61GzAflQBC3BxkVEx5pzN3qPvQCEIFQOe2fyqVjge9V2PpSGRnrTS1IWxx/n+lQM2OM0xale5biseyP/ABMkI9/5VpTNwe9ZMDbNQjwepP8AI0Az0CPOAasD8apQsSo//VVtWA6/yoHsiZeKcPz4pintnNSDnvn6UCFHapFzQPfinde9MQvoO360bvrSDk/U0n+f88U0B//V/fQcc1/Gv8V/Fcnjj4i+JvGcq7H17V7/AFNkz903lw85H4FsV/XT8V/Esvgz4XeMfF8H+t0TQNT1GMer2tpJMo/ErX8bWoPunc+9CKiYs2eQawbw8fnW7L0rn705NAHUeFJS+nyITny52/BWUY/XNbVwCMVyfg6UCW8gzyyo4H+6SD/6EK7C4HHpimx9DHn+7VhX8xA394ZqtIPWltSPLKd1PH0PP8809hDLpd0Te4r66/aP8dL418AfB6Z5vtFxFoEzTtnnzilrFL37SROK+SpV3L+dRXXiK51OPR9GmX91olpLbx55z513Nck+3+sA+gqoPRoXW51VplYweRxzwen+fpWPq92VJAB9P84q2syxw544GMcZ/DJNczdObmYLyd7Y/WlN9BrUkDbbZfV8v19en6Yquo3HPvU9yVLbQAAOgHpUJIQZNQMqajdi0gZu/RR6k9BVDSoWC+Y/Luck/WsyeY6hfbRzHEcD0J7n+ldJboFUACgC8pwP60xnBNI3T61EW/In1poSFJxULyY5prMMVWdup/LmkCQ9pPXpTd3GBUDE7Wx2B/CnM3brQHUc7ZFQEjoP50N9KjY4+lA3oNJxzioH6U4nn3qJ/agCpMeKyEOL2I/7X8+K1JzxisQn/SYj/tr/ADoEeiwfdGORj1q4D/8AqqlbfcHbHSrfH1/SmN6kik96lU+tVs889alDUhMsg/hThj0qBcGp147daYh/Sj8B+lHUc0ZppCP/1v1G/bi8Ry+F/wBlP4h6jAcSXGnxacB6rqN1DZyf+OStX8oN2/7xj71/Sj/wVI1+TRv2Y00+M4GteI9PspB6pHFcXf8A6FAtfzTXDZc80DWxTlORiucvDkkV0EpAHFc9eccj9KA2JfDU/k60idPNR4z+W4fqor0m4yyg14/YzeRqlrLkjbMmfpuGf0r1+Q70K+n9KBoxpBlsVBEdkwBPDjH4jn/Grsgxn8Kz5jtIK8EYPPtT6kstOciuUmY2+ro+SN69vauryHAYc55rltZUJcwynj5sH8afUZ1lxOz2yrywrNtUbzmmbOEXjnu3T9M07cfLVhgDGD3/AJVOR5cGAMFzuOPTpSe41oQHlic1z+s3pgiEMZ+eTgew7mti5mSCJnkO0KMkn2ri0dr66Nw/Q9PYdqlB5mppdtsUEjFdEnA71Rto9qgAVdyMf400mIXNRufSnnpioHOTigCMmoTTiev86afegZGRlSOeRUZ5pzk4/L+dM96QIQn/ADioWNPf8aiPPWgBh59hUTt169fSpOMf4VC57UxFKbvWNMdsgPof5VsykEVi3P4/nQB6JbH92ACenermDnnrWfZnMSnPUA81pL83Xj8KNgBeOQDx6Uo6Z/nTeKeM8CiweZKnvVgE9Of8KqCpFbB65xQItgelG2mqe1OyapAf/9f3L/gr54iaz8BfD7wznjUNU1C+I97GCKIfpdGvwCkfcc1+xf8AwWB8TG4+JXgXwhnjTtCn1H8dQu2hP6Wgr8bGJ6jrQilsRyvx1rHuuQSK0nV2qnNGdpyMUwucrO21sg8g5r2aKTegI6OAw/EZrxe5++enWvVNKuBNpNpIpz+5UH6p8p/UUh3L0ncVRlXg1edi2CcDB5qJ13D1+lUhFOBv3eznKH9D0rC15c25bupB/I1sn91MAejDaR/KqOpLvtnXjp6UIQ/T2aWFDGeuAMZI5rTmYZJHReB+FYnh4mSIORzEuCfc8f8A6qTW9Q+yRFYyPMfhR6e5pMfUwNYvDczfZIvuqfm9z6fhU9jbhVBFZlpCXbcxyc5Ofeuqt4dqj06UDbLMaYGAcDqamP4U5U7e1Ixx3oYMhZu9V2PPPWnO4z1qoz/lSBDycUxiM+lRl8D0qLcc0BcczdqOvXvTGLcfU/yNB7UADevFRnr2p/vUbcUBexE3I9+KgYGp24FV29uaBFSXpWNc9a2JTgVjXHJpoEdzpTk2sXf5F/kK2lzjJ61zujt/okX0/ka6FDkDFAbjwMjmnj/P0pQM4x+lKR6cihg2RZOc0oJ69vWmng0D0NAmW0PvUmR6f5/KqqN2qbNNMR//2Q=="
+  },
+  "sections": {
+    "profile": {
+      "id": "profil",
+      "eyebrow": "Présentation",
+      "title": "Profil",
+      "text": "Étudiant en Master 1 Stratégie et Management à l'international à l'Université Paris-Saclay, diplômé en relations internationales. Expérience en création et développement associatif, coordination de projets et partenariats stratégiques dans des environnements institutionnels et multiculturels."
+    },
+    "experience": {
+      "id": "experiences",
+      "eyebrow": "Parcours professionnel et associatif",
+      "title": "Expériences",
+      "items": [
+        {
+          "role": "Fondateur et président",
+          "organization": "Passerelle Uni.e — Université Paris-Saclay",
+          "period": "2025 - aujourd'hui",
+          "description": "Création et présidence de l'association : gestion administrative, définition des orientations, conception et suivi des projets, relations institutionnelles avec l'Université Paris-Saclay et prospection de partenariats. Conception d'un projet de mise en réseau interuniversitaire entre étudiants et alumni du DU Passerelle."
         },
-        "navigation": [
-          { "id": "profil", "label": "Profil" },
-          { "id": "experiences", "label": "Expériences" },
-          { "id": "formation", "label": "Formation" },
-          { "id": "competences", "label": "Compétences" },
-          { "id": "langues", "label": "Langues" },
-          { "id": "projets", "label": "Projets" },
-          { "id": "contact", "label": "Contact" }
-        ],
-        "header": {
-          "name": "Yunus Küçükçelebi",
-          "title": "Recherche de stage conventionné — Gestion de projets, RSE, Partenariats & Développement",
-          "intro": "Étudiant en management international, engagé dans la création de projets utiles et de partenariats durables.",
-          "availability": "Disponible à partir du 15 février 2027 · Stage de 3 à 6 mois",
-          "location": "Paris, France",
-          "email": "yunuskucukcelebi49@gmail.com",
-          "linkedin": "https://www.linkedin.com",
-          "linkedinLabel": "LinkedIn",
-          "photo": ""
+        {
+          "role": "Organisation des distributions",
+          "organization": "Cop1 — Solidarités Étudiantes",
+          "period": "2024 - août 2026",
+          "description": "Organisation de distributions alimentaires hebdomadaires : préparation logistique, coordination des bénévoles, mise en place des produits et accueil des participants."
         },
-        "sections": {
-          "profile": {
-            "id": "profil",
-            "eyebrow": "Présentation",
-            "title": "Profil",
-            "text": "Étudiant en Master 1 Stratégie et Management à l'international à l'Université Paris-Saclay, diplômé en relations internationales. Expérience en création et développement associatif, coordination de projets et partenariats stratégiques dans des environnements institutionnels et multiculturels."
-          },
-          "experience": {
-            "id": "experiences",
-            "eyebrow": "Parcours professionnel et associatif",
-            "title": "Expériences",
-            "items": [
-              {
-                "role": "Fondateur et président",
-                "organization": "Passerelle Uni.e — Université Paris-Saclay",
-                "period": "2025 - aujourd'hui",
-                "description": "Création et présidence de l'association : gestion administrative, définition des orientations, conception et suivi des projets, relations institutionnelles avec l'Université Paris-Saclay et prospection de partenariats. Conception d'un projet de mise en réseau interuniversitaire entre étudiants et alumni du DU Passerelle."
-              },
-              {
-                "role": "Organisation des distributions",
-                "organization": "Cop1 — Solidarités Étudiantes",
-                "period": "2024 - août 2026",
-                "description": "Organisation de distributions alimentaires hebdomadaires : préparation logistique, coordination des bénévoles, mise en place des produits et accueil des participants."
-              },
-              {
-                "role": "Assistant de production",
-                "organization": "O KIZ — Production télévisuelle",
-                "period": "oct. 2022 - déc. 2023",
-                "description": "Préparation des tournages, organisation et coordination des équipes sur le plateau."
-              },
-              {
-                "role": "Coordination jeunesse et terrain",
-                "organization": "TIHV — Fondation des droits de l'homme",
-                "period": "mars - août 2022",
-                "description": "Recherches sur les violations des droits humains, entretiens avec des personnes concernées, contribution à des rapports et orientation vers des dispositifs de soutien juridique, social ou psychologique."
-              },
-              {
-                "role": "Stagiaire en ressources humaines",
-                "organization": "Agence de développement de l'Anatolie orientale",
-                "period": "oct. 2021 - mars 2022",
-                "description": "Stage de six mois axé sur la gestion des talents, l'organisation du travail et l'appui aux processus de décision stratégique."
-              }
-            ]
-          },
-          "education": {
-            "id": "formation",
-            "eyebrow": "Parcours académique",
-            "title": "Formation",
-            "items": [
-              {
-                "degree": "Master 1 Stratégie et Management à l'international (SMI)",
-                "institution": "Université Paris-Saclay, Faculté Jean Monnet",
-                "period": "2026 - 2027",
-                "description": "Management stratégique, gestion de projet, RSE, éthique des organisations, analyse de données, management digital. Réalisation d'une étude qualitative sur le « Conscious Unbossing » au Conseil régional d'Île-de-France."
-              },
-              {
-                "degree": "L3 Gestion d'entreprise (auditeur libre)",
-                "institution": "Université Paris-Saclay",
-                "period": "2025 - 2026"
-              },
-              {
-                "degree": "DU Passerelle - Étudiants en exil",
-                "institution": "Université Paris-Saclay",
-                "period": "2024 - 2026"
-              },
-              {
-                "degree": "Licence en relations internationales",
-                "institution": "Université Van Yüzüncü Yıl, Turquie",
-                "period": "2018 - 2022"
-              }
-            ]
-          },
-          "skills": {
-            "id": "competences",
-            "eyebrow": "Savoir-faire",
-            "title": "Compétences",
-            "items": [
-              { "name": "Gestion de projets & coordination opérationnelle", "level": "Avancé" },
-              { "name": "Partenariats & relations institutionnelles", "level": "Avancé" },
-              { "name": "Développement de projets associatifs & logistique", "level": "Avancé" },
-              { "name": "Diagnostic stratégique, recherche documentaire & rapports", "level": "Confirmé" },
-              { "name": "Outils numériques : Word, Excel, PowerPoint, Canva, R Commander, DaVinci Resolve, CapCut", "level": "Confirmé" }
-            ]
-          },
-          "languages": {
-            "id": "langues",
-            "eyebrow": "Communication",
-            "title": "Langues",
-            "items": [
-              { "name": "Kurde", "level": "Langue maternelle" },
-              { "name": "Turc", "level": "Langue maternelle" },
-              { "name": "Français", "level": "Niveau C1 (TCF, 2026)" },
-              { "name": "Anglais", "level": "Niveau B1+ (attestation Université Paris-Saclay)" }
-            ]
-          },
-          "projects": {
-            "id": "projets",
-            "eyebrow": "Sélection",
-            "title": "Projets audiovisuels et associatifs",
-            "items": [
-              {
-                "name": "Documentaire « Passerelle »",
-                "role": "Coréalisateur & coordination de production",
-                "period": "2026",
-                "description": "Coréalisation et coordination de production d'un documentaire consacré à six étudiants en exil (préparation, tournage, montage, diffusion). Projections publiques à l'Université Paris-Saclay, à la Maison des Réfugiés et au cinéma de Sceaux (en lien avec SINGA et La Cimade)."
-              },
-              {
-                "name": "Documentaire « Au-delà des frontières »",
-                "role": "Coréalisateur",
-                "period": "2024",
-                "description": "Coréalisation d'un projet documentaire collectif consacré aux Kurdes en exil en France."
-              }
-            ]
-          },
-          "contact": {
-            "id": "contact",
-            "eyebrow": "Échangeons",
-            "title": "Contact",
-            "text": "Pour discuter d'une opportunité de stage ou d'un projet, vous pouvez me contacter par e-mail ou via LinkedIn."
-          }
+        {
+          "role": "Assistant de production",
+          "organization": "O KIZ — Production télévisuelle",
+          "period": "oct. 2022 - déc. 2023",
+          "description": "Préparation des tournages, organisation et coordination des équipes sur le plateau."
         },
-        "footer": "Yunus Küçükçelebi · CV"
-      }
-    </script>
+        {
+          "role": "Coordination jeunesse et terrain",
+          "organization": "TIHV — Fondation des droits de l'homme",
+          "period": "mars - août 2022",
+          "description": "Recherches sur les violations des droits humains, entretiens avec des personnes concernées, contribution à des rapports et orientation vers des dispositifs de soutien juridique, social ou psychologique."
+        },
+        {
+          "role": "Stagiaire en ressources humaines",
+          "organization": "Agence de développement de l'Anatolie orientale",
+          "period": "oct. 2021 - mars 2022",
+          "description": "Stage de six mois axé sur la gestion des talents, l'organisation du travail et l'appui aux processus de décision stratégique."
+        }
+      ]
+    },
+    "education": {
+      "id": "formation",
+      "eyebrow": "Parcours académique",
+      "title": "Formation",
+      "items": [
+        {
+          "degree": "Master 1 Stratégie et Management à l'international (SMI)",
+          "institution": "Université Paris-Saclay, Faculté Jean Monnet",
+          "period": "2026 - 2027",
+          "description": "Management stratégique, gestion de projet, RSE, éthique des organisations, analyse de données, management digital. Réalisation d'une étude qualitative sur le « Conscious Unbossing » au Conseil régional d'Île-de-France."
+        },
+        {
+          "degree": "L3 Gestion d'entreprise (auditeur libre)",
+          "institution": "Université Paris-Saclay",
+          "period": "2025 - 2026",
+          "description": "Management stratégique, gestion de projet, RSE, éthique des organisations, analyse de données, management digital. Réalisation d'une étude qualitative sur le « Conscious Unbossing » au Conseil régional d'Île-de-France."
+        },
+        {
+          "degree": "DU Passerelle - Étudiants en exil",
+          "institution": "Université Paris-Saclay",
+          "period": "2024 - 2026",
+          "description": "Management stratégique, gestion de projet, RSE, éthique des organisations, analyse de données, management digital. Réalisation d'une étude qualitative sur le « Conscious Unbossing » au Conseil régional d'Île-de-France."
+        },
+        {
+          "degree": "Licence en relations internationales",
+          "institution": "Université Van Yüzüncü Yıl, Turquie",
+          "period": "2018 - 2022",
+          "description": "Management stratégique, gestion de projet, RSE, éthique des organisations, analyse de données, management digital. Réalisation d'une étude qualitative sur le « Conscious Unbossing » au Conseil régional d'Île-de-France."
+        }
+      ]
+    },
+    "skills": {
+      "id": "competences",
+      "eyebrow": "Savoir-faire",
+      "title": "Compétences",
+      "items": [
+        {
+          "name": "Gestion de projets & coordination opérationnelle",
+          "level": "Avancé"
+        },
+        {
+          "name": "Partenariats & relations institutionnelles",
+          "level": "Avancé"
+        },
+        {
+          "name": "Développement de projets associatifs & logistique",
+          "level": "Avancé"
+        },
+        {
+          "name": "Diagnostic stratégique, recherche documentaire & rapports",
+          "level": "Confirmé"
+        },
+        {
+          "name": "Outils numériques : Word, Excel, PowerPoint, Canva, R Commander, DaVinci Resolve, CapCut",
+          "level": "Confirmé"
+        }
+      ]
+    },
+    "languages": {
+      "id": "langues",
+      "eyebrow": "Communication",
+      "title": "Langues",
+      "items": [
+        {
+          "name": "Kurde",
+          "level": "Langue maternelle"
+        },
+        {
+          "name": "Turc",
+          "level": "Langue maternelle"
+        },
+        {
+          "name": "Français",
+          "level": "Niveau C1 (TCF, 2026)"
+        },
+        {
+          "name": "Anglais",
+          "level": "Niveau B1+ (attestation Université Paris-Saclay)"
+        }
+      ]
+    },
+    "projects": {
+      "id": "projets",
+      "eyebrow": "Sélection",
+      "title": "Projets audiovisuels et associatifs",
+      "items": [
+        {
+          "name": "Documentaire « Passerelle »",
+          "role": "Coréalisateur & coordination de production",
+          "period": "2026",
+          "description": "Coréalisation et coordination de production d'un documentaire consacré à six étudiants en exil (préparation, tournage, montage, diffusion). Projections publiques à l'Université Paris-Saclay, à la Maison des Réfugiés et au cinéma de Sceaux (en lien avec SINGA et La Cimade)."
+        },
+        {
+          "name": "Documentaire « Au-delà des frontières »",
+          "role": "Coréalisateur",
+          "period": "2024",
+          "description": "Coréalisation d'un projet documentaire collectif consacré aux Kurdes en exil en France."
+        }
+      ]
+    },
+    "contact": {
+      "id": "contact",
+      "eyebrow": "Échangeons",
+      "title": "Contact",
+      "text": "Pour discuter d'une opportunité de stage ou d'un projet, vous pouvez me contacter par e-mail ou via LinkedIn."
+    }
+  },
+  "footer": "Yunus Küçükçelebi · CV"
+}</script>
     <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
+  
+
+</body></html>

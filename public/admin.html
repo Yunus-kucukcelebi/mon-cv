@@ -118,10 +118,12 @@
       .photo-preview { display: block; width: 8rem; height: 8rem; margin: .5rem 0; border: 1px solid #cbd5e1; border-radius: 1rem; object-fit: cover; }
       .photo-help, .muted { color: #64748b; font-size: .875rem; }
       .preview { overflow-wrap: anywhere; }
-      .preview-header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
+      .preview-header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: .85rem; background: linear-gradient(135deg, #f8fafc, #fff 58%, #f0f9ff); }
       .preview-header h1 { font-size: 1.65rem; }
       .preview-header h3 { margin: .35rem 0; color: #334155; font-weight: 650; }
-      .preview-photo { width: 6rem; height: 6rem; border-radius: .85rem; object-fit: cover; }
+      .preview-photo, .preview-initials { width: 6rem; height: 6rem; flex: 0 0 6rem; border: 3px solid #fff; border-radius: .85rem; box-shadow: 0 4px 12px #0f172a1a; }
+      .preview-photo { object-fit: cover; }
+      .preview-initials { display: grid; place-items: center; background: linear-gradient(135deg, #f0f9ff, #fff); color: #0f172a; font-size: 1.5rem; font-weight: 800; letter-spacing: .08em; }
       .preview-section { padding: 1rem 0; border-bottom: 1px solid #e2e8f0; }
       .preview-section h2 { margin-bottom: .4rem; font-size: 1.05rem; }
       .preview-item { margin: .85rem 0; }
@@ -130,6 +132,8 @@
       .preview-list { margin: .35rem 0; padding-left: 1.2rem; }
       .preview-list li { margin: .4rem 0; }
       .preview-contact { display: flex; flex-wrap: wrap; gap: .75rem; }
+      .preview-badges { margin-top: .75rem; gap: .4rem; }
+      .preview-badges span { padding: .2rem .55rem; border: 1px solid #0284c74d; border-radius: 999px; background: #fff; color: #0f172a; font-size: .75rem; font-weight: 650; }
       .callout { padding: .8rem 1rem; border-left: 3px solid #0f766e; background: #f0fdfa; color: #334155; }
       @media (min-width: 760px) {
         .layout { grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: start; }
@@ -185,6 +189,7 @@
           accessibility: 'Libellés d’accessibilité',
           navigation: 'Navigation',
           header: 'En-tête',
+          badges: 'Badges de présentation',
           sections: 'Sections du CV',
           profile: 'Profil',
           experience: 'Expériences',
@@ -446,13 +451,31 @@
             image.src = photo
             image.alt = typeof header.name === 'string' ? header.name : 'Photo de profil'
             hero.append(image)
+          } else {
+            const initials = String(header.name || '')
+              .trim()
+              .split(/\s+/)
+              .filter(Boolean)
+              .slice(0, 2)
+              .map((part) => [...part][0])
+              .join('')
+              .toLocaleUpperCase('fr-FR')
+            const placeholder = create('div', 'preview-initials', initials)
+            placeholder.setAttribute('role', 'img')
+            placeholder.setAttribute('aria-label', header.name || '')
+            hero.append(placeholder)
           }
           const identity = create('div')
           appendText(identity, 'h1', header.name)
           appendText(identity, 'h3', header.title)
           appendText(identity, 'p', header.intro)
-          appendText(identity, 'p', header.availability)
-          appendText(identity, 'p', header.location)
+          if (Array.isArray(header.badges) && header.badges.length) {
+            const badges = create('div', 'preview-contact preview-badges')
+            for (const badge of header.badges) {
+              if (typeof badge === 'string') badges.append(create('span', '', badge))
+            }
+            identity.append(badges)
+          }
           const contact = create('div', 'preview-contact')
           if (typeof header.email === 'string' && header.email) {
             const email = create('a', '', header.email)
