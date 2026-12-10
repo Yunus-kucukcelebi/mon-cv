@@ -49,9 +49,12 @@
     color: #0f172a !important;
   }
 
-  [data-aos] {
+  .header-fade-up,
+  .experience-card,
+  [data-skill-fill] {
     opacity: 1 !important;
     transform: none !important;
+    visibility: visible !important;
   }
 
   a {

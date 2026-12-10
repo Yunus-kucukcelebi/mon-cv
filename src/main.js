@@ -1,7 +1,7 @@
 import '@fontsource-variable/inter'
 import './style.css'
-import AOS from 'aos'
-import 'aos/dist/aos.css'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 const app = document.querySelector('#app')
 const dataBlock = document.querySelector('#cv-data')
@@ -51,7 +51,7 @@ function sectionHeading(section) {
 
 function renderExperience(item) {
   return `
-    <article class="border-l-2 border-accent/30 py-1 pl-5 sm:pl-7">
+    <article class="experience-card border-l-2 border-accent/30 py-1 pl-5 sm:pl-7">
       <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h3 class="text-lg font-semibold text-slate-900">${escapeHTML(item.role)}</h3>
         <p class="shrink-0 text-sm font-medium text-primary">${escapeHTML(item.period)}</p>
@@ -76,11 +76,15 @@ function renderEducation(item) {
 }
 
 function renderSkill(item) {
+  const fill = item.level === 'Avancé' ? 82 : item.level === 'Confirmé' ? 66 : 50
   return `
     <li class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div class="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <h3 class="font-semibold leading-6 text-slate-900">${escapeHTML(item.name)}</h3>
         <span class="w-fit shrink-0 rounded-full bg-sky-50 px-3 py-1 text-sm font-semibold text-primary">${escapeHTML(item.level)}</span>
+      </div>
+      <div class="mt-4 h-2 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
+        <div class="skill-fill h-full rounded-full bg-accent" data-skill-fill style="width: ${fill}%"></div>
       </div>
     </li>
   `
@@ -110,7 +114,7 @@ const linkedinUrl = safeExternalUrl(header.linkedin)
 const linkedin = linkedinUrl
   ? `<a class="inline-flex min-h-11 items-center justify-center rounded-lg border border-accent px-4 py-2 text-sm font-semibold text-primary transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="${escapeHTML(linkedinUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(accessibility.linkedin)}">${escapeHTML(header.linkedinLabel)}</a>`
   : ''
-const photo = safePhotoData(header.photo)
+const photo = safePhotoData(cv.photo)
 const initials = String(header.name ?? '')
   .trim()
   .split(/\s+/)
@@ -120,8 +124,8 @@ const initials = String(header.name ?? '')
   .join('')
   .toLocaleUpperCase('fr-FR')
 const avatarMarkup = photo
-  ? `<img class="size-28 shrink-0 rounded-2xl border-4 border-white object-cover shadow-lg ring-1 ring-primary/10 sm:size-36" src="${photo}" alt="${escapeHTML(header.name)}" width="144" height="144" />`
-  : `<div class="flex size-28 shrink-0 items-center justify-center rounded-2xl border-4 border-white bg-gradient-to-br from-sky-50 to-white text-3xl font-bold tracking-wider text-primary shadow-lg ring-1 ring-primary/10 sm:size-36 sm:text-4xl" role="img" aria-label="${escapeHTML(header.name)}"><span aria-hidden="true">${escapeHTML(initials)}</span></div>`
+  ? `<img class="header-fade-up size-28 shrink-0 rounded-2xl border-4 border-white object-cover shadow-lg ring-1 ring-primary/10 sm:size-36" src="${photo}" alt="${escapeHTML(header.name)}" width="144" height="144" />`
+  : `<div class="header-fade-up flex size-28 shrink-0 items-center justify-center rounded-2xl border-4 border-white bg-gradient-to-br from-sky-50 to-white text-3xl font-bold tracking-wider text-primary shadow-lg ring-1 ring-primary/10 sm:size-36 sm:text-4xl" role="img" aria-label="${escapeHTML(header.name)}"><span aria-hidden="true">${escapeHTML(initials)}</span></div>`
 const badgesMarkup = (Array.isArray(header.badges) ? header.badges : [])
   .map((badge) => `<li class="rounded-full border border-accent/30 bg-white/80 px-3 py-1.5 text-sm font-medium text-primary shadow-sm">${escapeHTML(badge)}</li>`)
   .join('')
@@ -143,16 +147,16 @@ app.innerHTML = `
 
   <header id="top" class="scroll-mt-24 border-b border-slate-200 bg-gradient-to-br from-surface via-white to-sky-50 pt-24 sm:pt-28">
     <div class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
-      <div class="flex min-w-0 flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8" data-aos="fade-up">
+      <div class="flex min-w-0 flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
         ${avatarMarkup}
         <div class="min-w-0 max-w-4xl flex-1">
-          <h1 class="break-words text-3xl font-bold tracking-tight text-slate-950 [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">${escapeHTML(header.name)}</h1>
-          <p class="mt-4 max-w-3xl break-words text-xl font-semibold leading-8 text-slate-700 [overflow-wrap:anywhere] sm:text-2xl">${escapeHTML(header.title)}</p>
-          <p class="mt-3 max-w-2xl break-words text-lg leading-8 text-slate-600 [overflow-wrap:anywhere]">${escapeHTML(header.intro)}</p>
-          <ul class="mt-5 flex flex-wrap gap-2" aria-label="${escapeHTML(accessibility.headerBadges)}">
+          <h1 class="header-fade-up break-words text-3xl font-bold tracking-tight text-slate-950 [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">${escapeHTML(header.name)}</h1>
+          <p class="header-fade-up mt-4 max-w-3xl break-words text-xl font-semibold leading-8 text-slate-700 [overflow-wrap:anywhere] sm:text-2xl">${escapeHTML(header.title)}</p>
+          <p class="header-fade-up mt-3 max-w-2xl break-words text-lg leading-8 text-slate-600 [overflow-wrap:anywhere]">${escapeHTML(header.intro)}</p>
+          <ul class="header-fade-up mt-5 flex flex-wrap gap-2" aria-label="${escapeHTML(accessibility.headerBadges)}">
             ${badgesMarkup}
           </ul>
-          <div class="mt-5 flex flex-wrap items-center gap-3 text-sm font-medium text-slate-600">
+          <div class="header-fade-up mt-5 flex flex-wrap items-center gap-3 text-sm font-medium text-slate-600">
             <a class="inline-flex min-h-11 min-w-0 max-w-full items-center justify-center break-all rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="mailto:${escapeHTML(header.email)}" aria-label="${escapeHTML(accessibility.email)}">${escapeHTML(header.email)}</a>
             ${linkedin}
           </div>
@@ -162,37 +166,37 @@ app.innerHTML = `
   </header>
 
   <main id="contenu" class="scroll-mt-24 mx-auto max-w-6xl space-y-16 px-4 py-12 sm:space-y-20 sm:px-6 sm:py-16 lg:px-8">
-    <section id="${escapeHTML(sections.profile.id)}" class="scroll-mt-24 max-w-4xl" aria-labelledby="${escapeHTML(sections.profile.id)}-title" data-aos="fade-up">
+    <section id="${escapeHTML(sections.profile.id)}" class="scroll-mt-24 max-w-4xl" aria-labelledby="${escapeHTML(sections.profile.id)}-title">
       ${sectionHeading(sections.profile)}
       <p class="text-lg leading-8 text-slate-700">${escapeHTML(sections.profile.text)}</p>
     </section>
 
-    <section id="${escapeHTML(sections.experience.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.experience.id)}-title" data-aos="fade-up">
+    <section id="${escapeHTML(sections.experience.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.experience.id)}-title">
       ${sectionHeading(sections.experience)}
       <div class="space-y-8">${sections.experience.items.map(renderExperience).join('')}</div>
     </section>
 
-    <section id="${escapeHTML(sections.education.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.education.id)}-title" data-aos="fade-up">
+    <section id="${escapeHTML(sections.education.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.education.id)}-title">
       ${sectionHeading(sections.education)}
       <div class="grid gap-4 md:grid-cols-2">${sections.education.items.map(renderEducation).join('')}</div>
     </section>
 
-    <section id="${escapeHTML(sections.skills.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.skills.id)}-title" data-aos="fade-up">
+    <section id="${escapeHTML(sections.skills.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.skills.id)}-title">
       ${sectionHeading(sections.skills)}
       <ul class="grid gap-4 md:grid-cols-2">${sections.skills.items.map(renderSkill).join('')}</ul>
     </section>
 
-    <section id="${escapeHTML(sections.languages.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.languages.id)}-title" data-aos="fade-up">
+    <section id="${escapeHTML(sections.languages.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.languages.id)}-title">
       ${sectionHeading(sections.languages)}
       <ul class="max-w-3xl divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-5 shadow-sm sm:px-6">${sections.languages.items.map(renderLanguage).join('')}</ul>
     </section>
 
-    <section id="${escapeHTML(sections.projects.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.projects.id)}-title" data-aos="fade-up">
+    <section id="${escapeHTML(sections.projects.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.projects.id)}-title">
       ${sectionHeading(sections.projects)}
       <div class="grid gap-4 md:grid-cols-2">${sections.projects.items.map(renderProject).join('')}</div>
     </section>
 
-    <section id="${escapeHTML(sections.contact.id)}" class="scroll-mt-24 rounded-2xl bg-primary p-6 text-white sm:p-10" aria-labelledby="${escapeHTML(sections.contact.id)}-title" data-aos="fade-up">
+    <section id="${escapeHTML(sections.contact.id)}" class="scroll-mt-24 rounded-2xl bg-primary p-6 text-white sm:p-10" aria-labelledby="${escapeHTML(sections.contact.id)}-title">
       <p class="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-sky-200">${escapeHTML(sections.contact.eyebrow)}</p>
       <h2 id="${escapeHTML(sections.contact.id)}-title" class="text-2xl font-bold tracking-tight sm:text-3xl">${escapeHTML(sections.contact.title)}</h2>
       <p class="mt-4 max-w-2xl leading-7 text-slate-200">${escapeHTML(sections.contact.text)}</p>
@@ -209,13 +213,6 @@ app.innerHTML = `
 `
 
 document.title = cv.documentTitle
-
-AOS.init({
-  duration: 650,
-  once: true,
-  offset: 40,
-  disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-})
 
 const navigationToggle = document.querySelector('#navigation-toggle')
 const primaryNavigation = document.querySelector('#primary-navigation')
@@ -251,3 +248,54 @@ primaryNavigation.addEventListener('keydown', (event) => {
     closeNavigation(true)
   }
 })
+
+gsap.registerPlugin(ScrollTrigger)
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+let animationContext
+
+function setupAnimations() {
+  animationContext?.revert()
+  animationContext = undefined
+  if (reducedMotion.matches) return
+
+  animationContext = gsap.context(() => {
+    gsap.fromTo(
+      '.header-fade-up',
+      { autoAlpha: 0, y: 12 },
+      { autoAlpha: 1, y: 0, duration: 0.34, stagger: 0.035, ease: 'power2.out' },
+    )
+
+    gsap.utils.toArray('.experience-card').forEach((card) => {
+      gsap.fromTo(
+        card,
+        { autoAlpha: 0, y: 10 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.34,
+          ease: 'power2.out',
+          overwrite: 'auto',
+          scrollTrigger: { trigger: card, start: 'top 88%', once: true },
+        },
+      )
+    })
+
+    gsap.utils.toArray('[data-skill-fill]').forEach((fill) => {
+      gsap.fromTo(
+        fill,
+        { scaleX: 0, transformOrigin: 'left center' },
+        {
+          scaleX: 1,
+          duration: 0.38,
+          ease: 'power1.out',
+          overwrite: 'auto',
+          scrollTrigger: { trigger: fill, start: 'top 90%', once: true },
+        },
+      )
+    })
+  })
+}
+
+setupAnimations()
+reducedMotion.addEventListener('change', setupAnimations)
