@@ -213,3 +213,70 @@ html[data-theme="dark"] .experience-marker {
     box-shadow: none !important;
   }
 }
+
+#contact.contact-panel {
+  border: 1px solid #1e293b;
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+#contact .contact-eyebrow {
+  color: #bae6fd;
+}
+
+#contact .contact-title {
+  color: #fff;
+}
+
+#contact .contact-description {
+  color: #e2e8f0;
+}
+
+#contact .contact-email-button {
+  border: 1px solid #38bdf8;
+  background-color: #0284c7;
+  color: #fff;
+}
+
+#contact .contact-email-button:hover {
+  border-color: #7dd3fc;
+  background-color: #0369a1;
+}
+
+#contact .contact-link-secondary a {
+  border-color: #e2e8f0;
+  background-color: #fff;
+  color: #0f172a;
+}
+
+#contact .contact-link-secondary a:hover {
+  border-color: #0284c7;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+#contact a:focus-visible {
+  outline-color: #fff;
+}
+
+html[data-theme="dark"] #contact.contact-panel {
+  border-color: #334155;
+  background-color: #050a13;
+}
+
+@media print {
+  html body #contact.contact-panel,
+  html body #contact.contact-panel * {
+    border-color: #cbd5e1 !important;
+    background: #fff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+
+  html body #contact .contact-email-button,
+  html body #contact .contact-link-secondary a {
+    border: 1px solid #334155 !important;
+    background: #fff !important;
+    color: #0f172a !important;
+  }
+}

@@ -266,16 +266,16 @@ app.innerHTML = `
       <div class="grid gap-4 md:grid-cols-2">${sections.projects.items.map(renderProject).join('')}</div>
     </section>
 
-    <section id="${escapeHTML(sections.contact.id)}" class="scroll-mt-24 rounded-2xl bg-primary p-6 text-white sm:p-10" aria-labelledby="${escapeHTML(sections.contact.id)}-title">
-      <p class="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-sky-200">${escapeHTML(sections.contact.eyebrow)}</p>
-      <h2 id="${escapeHTML(sections.contact.id)}-title" class="flex items-start gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
+    <section id="${escapeHTML(sections.contact.id)}" class="contact-panel scroll-mt-24 rounded-2xl p-6 sm:p-10" aria-labelledby="${escapeHTML(sections.contact.id)}-title">
+      <p class="contact-eyebrow mb-2 text-sm font-semibold uppercase tracking-[0.16em]">${escapeHTML(sections.contact.eyebrow)}</p>
+      <h2 id="${escapeHTML(sections.contact.id)}-title" class="contact-title flex items-start gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
         ${iconPlaceholder('send', 5, 'mt-0.5 size-10 rounded-full bg-white/10 text-sky-200')}
         <span>${escapeHTML(sections.contact.title)}</span>
       </h2>
-      <p class="mt-4 max-w-2xl leading-7 text-slate-200">${escapeHTML(sections.contact.text)}</p>
+      <p class="contact-description mt-4 max-w-2xl leading-7">${escapeHTML(sections.contact.text)}</p>
       <div class="mt-6 flex flex-wrap gap-3">
-        <a class="inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-2 break-all rounded-lg bg-white px-4 py-2 text-sm font-semibold text-primary transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="mailto:${escapeHTML(header.email)}" aria-label="${escapeHTML(accessibility.email)}">${iconPlaceholder('mail', 4)}${escapeHTML(header.email)}</a>
-        ${linkedin ? `<span class="[&_a]:border-slate-500 [&_a]:text-white [&_a]:hover:border-accent [&_a]:hover:text-sky-200 [&_a]:focus-visible:outline-white">${linkedin}</span>` : ''}
+        <a class="contact-email-button inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-2 break-all rounded-lg px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2" href="mailto:${escapeHTML(header.email)}" aria-label="${escapeHTML(accessibility.email)}">${iconPlaceholder('mail', 4)}${escapeHTML(header.email)}</a>
+        ${linkedin ? `<span class="contact-link-secondary">${linkedin}</span>` : ''}
       </div>
     </section>
   </main>
