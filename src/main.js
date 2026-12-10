@@ -2,6 +2,17 @@ import '@fontsource-variable/inter'
 import './style.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import createLucideElement from 'lucide/dist/esm/createElement.mjs'
+import BriefcaseIcon from 'lucide/dist/esm/icons/briefcase-business.mjs'
+import ChartIcon from 'lucide/dist/esm/icons/chart-no-axes-column-increasing.mjs'
+import ClapperboardIcon from 'lucide/dist/esm/icons/clapperboard.mjs'
+import GraduationCapIcon from 'lucide/dist/esm/icons/graduation-cap.mjs'
+import LanguagesIcon from 'lucide/dist/esm/icons/languages.mjs'
+import LinkIcon from 'lucide/dist/esm/icons/link.mjs'
+import MailIcon from 'lucide/dist/esm/icons/mail.mjs'
+import PrinterIcon from 'lucide/dist/esm/icons/printer.mjs'
+import SendIcon from 'lucide/dist/esm/icons/send.mjs'
+import UserRoundIcon from 'lucide/dist/esm/icons/user-round.mjs'
 
 const app = document.querySelector('#app')
 const dataBlock = document.querySelector('#cv-data')
@@ -12,6 +23,26 @@ if (!app || !dataBlock) {
 
 const cv = JSON.parse(dataBlock.textContent)
 const { accessibility, header, navigation, sections } = cv
+const sectionIcons = {
+  profil: 'user-round',
+  experiences: 'briefcase-business',
+  formation: 'graduation-cap',
+  competences: 'chart-no-axes-column-increasing',
+  langues: 'languages',
+  projets: 'clapperboard',
+}
+const lucideIcons = {
+  'user-round': UserRoundIcon,
+  'briefcase-business': BriefcaseIcon,
+  'graduation-cap': GraduationCapIcon,
+  'chart-no-axes-column-increasing': ChartIcon,
+  languages: LanguagesIcon,
+  clapperboard: ClapperboardIcon,
+  mail: MailIcon,
+  link: LinkIcon,
+  printer: PrinterIcon,
+  send: SendIcon,
+}
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -40,11 +71,19 @@ function safePhotoData(value) {
     : null
 }
 
+function iconPlaceholder(name, size = 5, classes = '') {
+  return `<span class="inline-flex shrink-0 items-center justify-center ${classes}" data-lucide="${name}" data-lucide-size="${size}" aria-hidden="true"></span>`
+}
+
 function sectionHeading(section) {
+  const iconName = sectionIcons[section.id] ?? 'briefcase-business'
   return `
     <div class="mb-8">
       <p class="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-primary">${escapeHTML(section.eyebrow)}</p>
-      <h2 id="${escapeHTML(section.id)}-title" class="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">${escapeHTML(section.title)}</h2>
+      <h2 id="${escapeHTML(section.id)}-title" class="flex items-start gap-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+        ${iconPlaceholder(iconName, 5, 'mt-0.5 size-10 rounded-full bg-sky-50 text-accent')}
+        <span>${escapeHTML(section.title)}</span>
+      </h2>
     </div>
   `
 }
@@ -112,7 +151,7 @@ function renderProject(item) {
 
 const linkedinUrl = safeExternalUrl(header.linkedin)
 const linkedin = linkedinUrl
-  ? `<a class="inline-flex min-h-11 items-center justify-center rounded-lg border border-accent px-4 py-2 text-sm font-semibold text-primary transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="${escapeHTML(linkedinUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(accessibility.linkedin)}">${escapeHTML(header.linkedinLabel)}</a>`
+  ? `<a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent px-4 py-2 text-sm font-semibold text-primary transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="${escapeHTML(linkedinUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(accessibility.linkedin)}">${iconPlaceholder('link', 4)}${escapeHTML(header.linkedinLabel)}</a>`
   : ''
 const photo = safePhotoData(cv.photo)
 const initials = String(header.name ?? '')
@@ -141,7 +180,7 @@ app.innerHTML = `
       <ul id="primary-navigation" class="hidden w-full flex-col gap-1 border-t border-slate-200 pt-2 lg:static lg:flex lg:w-auto lg:flex-1 lg:flex-row lg:justify-center lg:gap-1 lg:border-0 lg:pt-0">
         ${navigation.map((item) => `<li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:w-auto" href="#${escapeHTML(item.id)}">${escapeHTML(item.label)}</a></li>`).join('')}
       </ul>
-      <button class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-primary px-3 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4" type="button" aria-label="${escapeHTML(accessibility.print)}" onclick="window.print()">${escapeHTML(accessibility.print)}</button>
+      <button class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4" type="button" aria-label="${escapeHTML(accessibility.print)}" onclick="window.print()">${iconPlaceholder('printer', 4)}${escapeHTML(accessibility.print)}</button>
     </div>
   </nav>
 
@@ -157,7 +196,7 @@ app.innerHTML = `
             ${badgesMarkup}
           </ul>
           <div class="header-fade-up mt-5 flex flex-wrap items-center gap-3 text-sm font-medium text-slate-600">
-            <a class="inline-flex min-h-11 min-w-0 max-w-full items-center justify-center break-all rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="mailto:${escapeHTML(header.email)}" aria-label="${escapeHTML(accessibility.email)}">${escapeHTML(header.email)}</a>
+            <a class="inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-2 break-all rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="mailto:${escapeHTML(header.email)}" aria-label="${escapeHTML(accessibility.email)}">${iconPlaceholder('mail', 4)}${escapeHTML(header.email)}</a>
             ${linkedin}
           </div>
         </div>
@@ -198,10 +237,13 @@ app.innerHTML = `
 
     <section id="${escapeHTML(sections.contact.id)}" class="scroll-mt-24 rounded-2xl bg-primary p-6 text-white sm:p-10" aria-labelledby="${escapeHTML(sections.contact.id)}-title">
       <p class="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-sky-200">${escapeHTML(sections.contact.eyebrow)}</p>
-      <h2 id="${escapeHTML(sections.contact.id)}-title" class="text-2xl font-bold tracking-tight sm:text-3xl">${escapeHTML(sections.contact.title)}</h2>
+      <h2 id="${escapeHTML(sections.contact.id)}-title" class="flex items-start gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
+        ${iconPlaceholder('send', 5, 'mt-0.5 size-10 rounded-full bg-white/10 text-sky-200')}
+        <span>${escapeHTML(sections.contact.title)}</span>
+      </h2>
       <p class="mt-4 max-w-2xl leading-7 text-slate-200">${escapeHTML(sections.contact.text)}</p>
       <div class="mt-6 flex flex-wrap gap-3">
-        <a class="inline-flex min-h-11 min-w-0 max-w-full items-center justify-center break-all rounded-lg bg-white px-4 py-2 text-sm font-semibold text-primary transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="mailto:${escapeHTML(header.email)}" aria-label="${escapeHTML(accessibility.email)}">${escapeHTML(header.email)}</a>
+        <a class="inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-2 break-all rounded-lg bg-white px-4 py-2 text-sm font-semibold text-primary transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="mailto:${escapeHTML(header.email)}" aria-label="${escapeHTML(accessibility.email)}">${iconPlaceholder('mail', 4)}${escapeHTML(header.email)}</a>
         ${linkedin ? `<span class="[&_a]:border-slate-500 [&_a]:text-white [&_a]:hover:border-accent [&_a]:hover:text-sky-200 [&_a]:focus-visible:outline-white">${linkedin}</span>` : ''}
       </div>
     </section>
@@ -211,6 +253,18 @@ app.innerHTML = `
     <p>${escapeHTML(cv.footer)}</p>
   </footer>
 `
+
+app.querySelectorAll('[data-lucide]').forEach((placeholder) => {
+  const icon = lucideIcons[placeholder.dataset.lucide]
+  if (!icon) return
+
+  const sizeClass = placeholder.dataset.lucideSize === '4' ? 'size-4' : 'size-5'
+  placeholder.append(createLucideElement(icon, {
+    class: sizeClass,
+    'aria-hidden': 'true',
+    focusable: 'false',
+  }))
+})
 
 document.title = cv.documentTitle
 
