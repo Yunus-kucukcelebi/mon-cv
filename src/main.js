@@ -2,6 +2,7 @@ import '@fontsource-variable/inter'
 import './style.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import QRCode from 'qrcode'
 import createLucideElement from 'lucide/dist/esm/createElement.mjs'
 import BriefcaseIcon from 'lucide/dist/esm/icons/briefcase-business.mjs'
 import ChartIcon from 'lucide/dist/esm/icons/chart-no-axes-column-increasing.mjs'
@@ -10,9 +11,20 @@ import GraduationCapIcon from 'lucide/dist/esm/icons/graduation-cap.mjs'
 import LanguagesIcon from 'lucide/dist/esm/icons/languages.mjs'
 import LinkIcon from 'lucide/dist/esm/icons/link.mjs'
 import MailIcon from 'lucide/dist/esm/icons/mail.mjs'
+import MoonIcon from 'lucide/dist/esm/icons/moon.mjs'
 import PrinterIcon from 'lucide/dist/esm/icons/printer.mjs'
 import SendIcon from 'lucide/dist/esm/icons/send.mjs'
+import SunIcon from 'lucide/dist/esm/icons/sun.mjs'
 import UserRoundIcon from 'lucide/dist/esm/icons/user-round.mjs'
+
+const themeStorageKey = 'cv-theme'
+let initialTheme = 'light'
+try {
+  initialTheme = window.localStorage.getItem(themeStorageKey) === 'dark' ? 'dark' : 'light'
+} catch (error) {
+  console.error('La préférence de thème ne peut pas être lue dans le stockage local.', error)
+}
+document.documentElement.dataset.theme = initialTheme
 
 const app = document.querySelector('#app')
 const dataBlock = document.querySelector('#cv-data')
@@ -42,6 +54,8 @@ const lucideIcons = {
   link: LinkIcon,
   printer: PrinterIcon,
   send: SendIcon,
+  moon: MoonIcon,
+  sun: SunIcon,
 }
 
 function escapeHTML(value) {
@@ -75,6 +89,19 @@ function iconPlaceholder(name, size = 5, classes = '') {
   return `<span class="inline-flex shrink-0 items-center justify-center ${classes}" data-lucide="${name}" data-lucide-size="${size}" aria-hidden="true"></span>`
 }
 
+function renderIcon(placeholder, name = placeholder.dataset.lucide) {
+  const icon = lucideIcons[name]
+  if (!icon) throw new Error(`L’icône Lucide "${name}" est introuvable.`)
+
+  const sizeClass = placeholder.dataset.lucideSize === '4' ? 'size-4' : 'size-5'
+  placeholder.dataset.lucide = name
+  placeholder.replaceChildren(createLucideElement(icon, {
+    class: sizeClass,
+    'aria-hidden': 'true',
+    focusable: 'false',
+  }))
+}
+
 function sectionHeading(section) {
   const iconName = sectionIcons[section.id] ?? 'briefcase-business'
   return `
@@ -90,7 +117,8 @@ function sectionHeading(section) {
 
 function renderExperience(item) {
   return `
-    <article class="experience-card border-l-2 border-accent/30 py-1 pl-5 sm:pl-7">
+    <article class="experience-card relative py-1">
+      <span class="experience-marker absolute -left-8 top-2 size-3 rounded-full border-2 border-accent bg-white" aria-hidden="true"></span>
       <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h3 class="text-lg font-semibold text-slate-900">${escapeHTML(item.role)}</h3>
         <p class="shrink-0 text-sm font-medium text-primary">${escapeHTML(item.period)}</p>
@@ -180,6 +208,9 @@ app.innerHTML = `
       <ul id="primary-navigation" class="hidden w-full flex-col gap-1 border-t border-slate-200 pt-2 lg:static lg:flex lg:w-auto lg:flex-1 lg:flex-row lg:justify-center lg:gap-1 lg:border-0 lg:pt-0">
         ${navigation.map((item) => `<li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:w-auto" href="#${escapeHTML(item.id)}">${escapeHTML(item.label)}</a></li>`).join('')}
       </ul>
+      <button id="theme-toggle" class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-300 text-primary transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="button" aria-label="Activer le mode sombre" aria-pressed="false" title="Activer le mode sombre">
+        ${iconPlaceholder('moon', 4)}
+      </button>
       <button class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4" type="button" aria-label="${escapeHTML(accessibility.print)}" onclick="window.print()">${iconPlaceholder('printer', 4)}${escapeHTML(accessibility.print)}</button>
     </div>
   </nav>
@@ -212,7 +243,7 @@ app.innerHTML = `
 
     <section id="${escapeHTML(sections.experience.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.experience.id)}-title">
       ${sectionHeading(sections.experience)}
-      <div class="space-y-8">${sections.experience.items.map(renderExperience).join('')}</div>
+      <div class="ml-3 space-y-8 border-l-2 border-accent/30 pl-6 sm:ml-4 sm:pl-8">${sections.experience.items.map(renderExperience).join('')}</div>
     </section>
 
     <section id="${escapeHTML(sections.education.id)}" class="scroll-mt-24" aria-labelledby="${escapeHTML(sections.education.id)}-title">
@@ -251,22 +282,72 @@ app.innerHTML = `
 
   <footer class="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-600">
     <p>${escapeHTML(cv.footer)}</p>
+    <div id="cv-print-qr" class="cv-print-qr" role="group" aria-label="Code QR vers le CV en ligne">
+      <canvas id="cv-qr-canvas" width="320" height="320" aria-label="Code QR menant vers le CV en ligne"></canvas>
+      <div>
+        <p class="font-semibold text-primary">CV en ligne</p>
+        <p id="cv-qr-url" class="cv-qr-url"></p>
+        <p id="cv-qr-status" class="cv-qr-status" aria-live="polite"></p>
+      </div>
+    </div>
   </footer>
 `
 
 app.querySelectorAll('[data-lucide]').forEach((placeholder) => {
-  const icon = lucideIcons[placeholder.dataset.lucide]
-  if (!icon) return
-
-  const sizeClass = placeholder.dataset.lucideSize === '4' ? 'size-4' : 'size-5'
-  placeholder.append(createLucideElement(icon, {
-    class: sizeClass,
-    'aria-hidden': 'true',
-    focusable: 'false',
-  }))
+  renderIcon(placeholder)
 })
 
 document.title = cv.documentTitle
+
+const themeToggle = app.querySelector('#theme-toggle')
+const themeColorMeta = document.querySelector('meta[name="theme-color"]')
+
+function applyTheme(theme, persist = false) {
+  const isDark = theme === 'dark'
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+  themeToggle.setAttribute('aria-pressed', String(isDark))
+
+  const nextThemeAction = isDark ? 'Activer le mode clair' : 'Activer le mode sombre'
+  themeToggle.setAttribute('aria-label', nextThemeAction)
+  themeToggle.title = nextThemeAction
+  renderIcon(themeToggle.querySelector('[data-lucide]'), isDark ? 'sun' : 'moon')
+
+  if (themeColorMeta) themeColorMeta.content = isDark ? '#0b1220' : '#f8fafc'
+  if (persist) {
+    try {
+      window.localStorage.setItem(themeStorageKey, isDark ? 'dark' : 'light')
+    } catch (error) {
+      console.error('La préférence de thème ne peut pas être enregistrée dans le stockage local.', error)
+    }
+  }
+}
+
+applyTheme(initialTheme)
+themeToggle.addEventListener('click', () => {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true)
+})
+
+async function renderPrintQrCode() {
+  const canvas = app.querySelector('#cv-qr-canvas')
+  const qrUrl = new URL(window.location.href)
+  qrUrl.search = ''
+  qrUrl.hash = ''
+
+  try {
+    await QRCode.toCanvas(canvas, qrUrl.href, {
+      width: 320,
+      margin: 1,
+      errorCorrectionLevel: 'Q',
+      color: { dark: '#0f172a', light: '#ffffff' },
+    })
+    app.querySelector('#cv-qr-url').textContent = qrUrl.href
+  } catch (error) {
+    app.querySelector('#cv-qr-status').textContent = 'QR code indisponible.'
+    console.error('Le QR code du CV ne peut pas être généré.', error)
+  }
+}
+
+renderPrintQrCode()
 
 const navigationToggle = document.querySelector('#navigation-toggle')
 const primaryNavigation = document.querySelector('#primary-navigation')
