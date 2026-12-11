@@ -24,6 +24,30 @@
     padding-top: 0 !important;
   }
 
+  #top,
+  #top * {
+    border-color: #cbd5e1 !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+  }
+
+  #top .header-email,
+  #top .header-linkedin {
+    border: 1px solid #334155 !important;
+    background: #fff !important;
+  }
+
+  #top img {
+    border-color: #cbd5e1 !important;
+  }
+
+  .cv-section {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
   main {
     display: block !important;
     max-width: none !important;
@@ -130,6 +154,21 @@ html[data-theme="dark"] .bg-slate-100 {
   background-color: #1e293b;
 }
 
+html[data-theme="dark"] .section-default {
+  background-color: #020617;
+}
+
+html[data-theme="dark"] .section-soft {
+  background-color: #0f172a;
+}
+
+html[data-theme="dark"] .section-default article,
+html[data-theme="dark"] .section-soft article,
+html[data-theme="dark"] .section-default > ul > li,
+html[data-theme="dark"] .section-soft > ul > li {
+  background-color: #172437;
+}
+
 html[data-theme="dark"] .bg-slate-200 {
   background-color: #334155;
 }
@@ -156,6 +195,76 @@ html[data-theme="dark"] #theme-toggle {
 
 html[data-theme="dark"] .experience-marker {
   background-color: #0b1220;
+}
+
+html[data-theme="dark"] .header-badge-availability {
+  border-color: #047857;
+  background-color: #064e3b;
+  color: #d1fae5;
+}
+
+html[data-theme="dark"] .header-badge-location {
+  border-color: #0369a1;
+  background-color: #0c4a6e;
+  color: #e0f2fe;
+}
+
+html[data-theme="dark"] .header-badge-languages {
+  border-color: #a16207;
+  background-color: #713f12;
+  color: #fef3c7;
+}
+
+html[data-theme="dark"] .bg-sky-100 {
+  background-color: #123650;
+}
+
+html[data-theme="dark"] .text-sky-700,
+html[data-theme="dark"] .text-sky-800 {
+  color: #bae6fd;
+}
+
+html[data-theme="dark"] .bg-indigo-100 {
+  background-color: #312e81;
+}
+
+html[data-theme="dark"] .text-indigo-800 {
+  color: #e0e7ff;
+}
+
+html[data-theme="dark"] .header-email {
+  background-color: #0ea5e9;
+  color: #020617;
+}
+
+html[data-theme="dark"] .header-linkedin {
+  border-color: rgb(255 255 255 / 55%);
+  background-color: rgb(255 255 255 / 10%);
+  color: #fff;
+}
+
+.header-badge-availability {
+  border-color: #a7f3d0;
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.header-badge-location {
+  border-color: #bae6fd;
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+.header-badge-languages {
+  border-color: #fde68a;
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.header-badge-default {
+  border-color: rgb(255 255 255 / 35%);
+  background-color: rgb(255 255 255 / 10%);
+  color: #f8fafc;
 }
 
 .cv-print-qr {
